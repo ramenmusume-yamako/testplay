@@ -159,7 +159,6 @@
             .confirm-btn { font-size: 14px; }
         }
     </style>
-    <link rel="stylesheet" href="site-common.css">
 </head>
 <body>
 
@@ -170,14 +169,12 @@
         </div>
     </div>
 
+    <script src="chara-data.js"></script>
+    
     <script>
-        const CHAR_DATA = {
-            hajime: { name: "ハジメ",     imgL: "hajimel.png" }, 
-            meana:  { name: "メーナ",     imgL: "meanal.png" },  
-            boy:    { name: "中華ボーイ",   imgL: "boy_l.png" },  
-            aniki:  { name: "チャーシュー兄", imgL: "aniki_l.png" }, 
-            naruto: { name: "ナルトちゃん", imgL: "naruto_l.png" }  
-        };
+        const CHAR_DATA = window.CHAR_DATA;
+
+        const CHAR_KEYS = CHAR_DATA.map(char => char.id);
 
         const CHAR_KEYS = Object.keys(CHAR_DATA);
         let tempSelectedChar = localStorage.getItem("selectedChar") || "hajime";
@@ -223,7 +220,7 @@
 
                 if (i < CHAR_KEYS.length) {
                     const id = CHAR_KEYS[i];
-                    const char = CHAR_DATA[id];
+                    const char = CHAR_DATA.find(c => c.id === id);
                     const isUnlocked = unlocked.includes(id);
 
                     card.className = `char-card ${isUnlocked ? 'unlocked' : 'locked'} ${tempSelectedChar === id ? 'selected' : ''}`;
@@ -288,6 +285,5 @@
 
         renderGrid();
     </script>
-<script src="site-common.js" defer></script>
 </body>
 </html>
