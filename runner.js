@@ -97,24 +97,16 @@ function stopBGM() {
 // キャラクター
 // ==============================
 
-const charAssets = {
-    meana: {
-        left: 'meanal.png',
-        right: 'meanar.png'
-    },
-    hajime: {
-        left: 'hajimel.png',
-        right: 'hajimer.png'
-    },
-    aniki: {
-        left: 'aniki_l.png',
-        right: 'aniki_r.png'
-    },
-    naruto: {
-        left: 'naruto_l.png',
-        right: 'naruto_r.png'
-    }
-};
+// chara-data.js の共通データからゲーム用画像を取得
+const charAssets = Object.fromEntries(
+    window.CHAR_DATA.map(char => [
+        char.id,
+        {
+            left: char.imgL,
+            right: char.imgR
+        }
+    ])
+);
 
 const currentSelectedCharId =
     localStorage.getItem('selectedChar') || 'hajime';
@@ -194,7 +186,7 @@ bgSrcs.forEach((src, imageIndex) => {
 // ==============================
 
 const imgNaruto = new Image();
-imgNaruto.src = 'naruto.webp';
+imgNaruto.src = 'naruto.png';
 
 const imgMenma = new Image();
 imgMenma.src = 'menma.png';
@@ -204,7 +196,7 @@ imgNori.src = 'nori.png';
 
 const imgChashu = new Image();
 if (config.useChashu) {
-    imgChashu.src = 'tya-syu-.webp';
+    imgChashu.src = 'tya-syu-.png';
 }
 
 
@@ -313,7 +305,7 @@ const obstacleTypes = [
     },
     {
         id: 'nori',
-        w: 220,
+        w: 190,
         h: 86,
         img: imgNori
     },
