@@ -170,13 +170,12 @@
     </div>
 
     <script src="chara-data.js"></script>
-    
+
     <script>
         const CHAR_DATA = window.CHAR_DATA;
 
         const CHAR_KEYS = CHAR_DATA.map(char => char.id);
 
-        const CHAR_KEYS = Object.keys(CHAR_DATA);
         let tempSelectedChar = localStorage.getItem("selectedChar") || "hajime";
         
         let unlocked = [];
@@ -185,7 +184,9 @@
             unlocked.push("hajime"); 
             localStorage.setItem("unlockedChars", JSON.stringify(unlocked));
         }
-        if (!CHAR_DATA[tempSelectedChar]) tempSelectedChar = "hajime";
+        if (!CHAR_KEYS.includes(tempSelectedChar)) {
+            tempSelectedChar = "hajime";
+        }
 
         function renderGrid() {
             const container = document.getElementById("gridContainer");
