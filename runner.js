@@ -306,7 +306,7 @@ const obstacleTypes = [
     {
         id: 'nori',
         w: 220,
-        h: 110,
+        h: 86,
         img: imgNori
     },
     {
