@@ -174,99 +174,115 @@
 </script>
 
 <script>
-    if (window.innerWidth <= 768) {
+    
+const photoTrack = document.querySelector('.shop-photo-track');
+const photoSlides = document.querySelectorAll('.shop-photo-slide');
 
-        const photoTrack = document.querySelector('.shop-photo-track');
-        const photoSlides = document.querySelectorAll('.shop-photo-slide');
+let currentPhoto = 0;
+let autoSlideTimer = null;
 
-        let currentPhoto = 0;
+const mobileQuery = window.matchMedia('(max-width: 768px)');
 
-        // 自動スライド用タイマー
-        let autoSlideTimer;
+// 写真を表示する
+function showPhoto(index) {
+    currentPhoto = index;
 
-        // 写真を表示する
-        function showPhoto(index) {
-            currentPhoto = index;
+    photoTrack.style.transform =
+        `translateX(-${currentPhoto * 100}%)`;
+}
 
-            photoTrack.style.transform =
-                `translateX(-${currentPhoto * 100}%)`;
-        }
+// 自動スライドを停止
+function stopAutoSlide() {
+    clearTimeout(autoSlideTimer);
+}
 
-        // 3秒後に自動スライドを開始する
-        function startAutoSlide() {
-            clearTimeout(autoSlideTimer);
+// 自動スライドを開始
+function startAutoSlide() {
+    stopAutoSlide();
 
-            autoSlideTimer = setTimeout(function() {
-                nextPhoto();
-            }, 3000);
-        }
+    if (!mobileQuery.matches) return;
 
-        // 次の写真へ
-        function nextPhoto() {
-            currentPhoto++;
+    autoSlideTimer = setTimeout(function() {
+        nextPhoto();
+    }, 3000);
+}
 
-            if (currentPhoto >= photoSlides.length) {
-                currentPhoto = 0;
-            }
+// 次の写真へ
+function nextPhoto() {
+    currentPhoto++;
 
-            showPhoto(currentPhoto);
+    if (currentPhoto >= photoSlides.length) {
+        currentPhoto = 0;
+    }
 
-            // 自動スライド後も3秒待つ
-            startAutoSlide();
-        }
+    showPhoto(currentPhoto);
+    startAutoSlide();
+}
 
-        // 最初の自動スライド
+// スマホ・PCの切り替え
+function changeLayout() {
+    stopAutoSlide();
+
+    if (mobileQuery.matches) {
+        // スマホになったら自動スライド開始
+        showPhoto(currentPhoto);
         startAutoSlide();
 
-
-        // =========================
-        // スワイプ操作
-        // =========================
-
-        let touchStartX = 0;
-        let touchEndX = 0;
-
-        photoTrack.addEventListener('touchstart', function(event) {
-            touchStartX = event.touches[0].clientX;
-
-            // スワイプした瞬間に自動スライドのタイマーをリセット
-            clearTimeout(autoSlideTimer);
-        });
-
-        photoTrack.addEventListener('touchend', function(event) {
-
-            touchEndX = event.changedTouches[0].clientX;
-
-            const difference = touchStartX - touchEndX;
-
-            // 左スワイプ
-            if (difference > 50) {
-
-                currentPhoto++;
-
-                if (currentPhoto >= photoSlides.length) {
-                    currentPhoto = 0;
-                }
-
-                showPhoto(currentPhoto);
-            }
-
-            // 右スワイプ
-            else if (difference < -50) {
-
-                currentPhoto--;
-
-                if (currentPhoto < 0) {
-                    currentPhoto = photoSlides.length - 1;
-                }
-
-                showPhoto(currentPhoto);
-            }
-
-            // スワイプ後は3秒待ってから自動スライド
-            startAutoSlide();
-        });
+    } else {
+        // PCになったら3枚並べて表示
+        currentPhoto = 0;
+        photoTrack.style.transform = 'translateX(0)';
     }
+}
+
+// 最初の画面サイズを確認
+changeLayout();
+
+// 画面サイズが切り替わったときに実行
+mobileQuery.addEventListener('change', changeLayout);
+
+// スワイプ操作
+let touchStartX = 0;
+let touchEndX = 0;
+
+photoTrack.addEventListener('touchstart', function(event) {
+    if (!mobileQuery.matches) return;
+
+    touchStartX = event.touches[0].clientX;
+    stopAutoSlide();
+});
+
+photoTrack.addEventListener('touchend', function(event) {
+    if (!mobileQuery.matches) return;
+
+    touchEndX = event.changedTouches[0].clientX;
+
+    const difference = touchStartX - touchEndX;
+
+    if (difference > 50) {
+        // 左スワイプ
+        currentPhoto++;
+
+        if (currentPhoto >= photoSlides.length) {
+            currentPhoto = 0;
+        }
+
+        showPhoto(currentPhoto);
+
+    } else if (difference < -50) {
+        // 右スワイプ
+        currentPhoto--;
+
+        if (currentPhoto < 0) {
+            currentPhoto = photoSlides.length - 1;
+        }
+
+        showPhoto(currentPhoto);
+    }
+
+    startAutoSlide();
+});
+
 </script>
 
 </body>
