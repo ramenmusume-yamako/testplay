@@ -29,12 +29,16 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%); /* 真ん中に配置 */
-    min-width: 100%;
-    min-height: 100%;
-    object-fit: cover;           /* 縦横比を保って看板全体を覆う */
-    opacity: 0.35;               /* 文字が見やすくなるように画像を少し薄く透過（お好みで調整してね！） */
-    z-index: 1;                  /* レイヤー1番（一番奥） */
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    opacity: 0.35;
+    z-index: 1;
     pointer-events: none;
 }
 
@@ -394,7 +398,7 @@ body::before {
     .kanban-bg-img {
         width: 100%;                /* 横幅いっぱいに広げる */
         height: 100%;               /* 縦幅いっぱいに広げる */
-        object-fit: cover;          /* 比率を保ったまま切り抜く */
+        object-fit: contain;          /* 比率を保ったまま切り抜く */
     }
     
     .shop-title {
