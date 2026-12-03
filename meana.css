@@ -808,3 +808,97 @@ body {
 
 
 }
+
+
+/* =========================================
+   新しい個人ページレイアウト
+========================================= */
+
+/* 画像と紹介カードを縦に並べる */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 80px auto 40px;
+    gap: 30px;
+}
+
+/* キャラクター画像 */
+.menu-visual {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.chara-img {
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    object-fit: contain;
+}
+
+/* 紹介カード */
+.shop-info-zone {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 80px;
+}
+
+/* キャラクター紹介 */
+.character-introduction {
+    margin-bottom: 45px;
+    padding-bottom: 30px;
+    border-bottom: 2px dashed #ccc;
+}
+
+.character-introduction h3 {
+    font-size: 1.5rem;
+    margin: 0 0 20px;
+}
+
+.character-personality {
+    font-size: 1.1rem;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+/* 店舗情報の見出し */
+.shop-section-title {
+    font-size: 1.5rem;
+    color: #800000;
+    margin: 0 0 30px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+/* スマホ */
+@media (max-width: 768px) {
+
+    .menu-container {
+        width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
+        margin-top: 90px;
+    }
+
+    .menu-visual {
+        min-width: 0;
+    }
+
+    .chara-img {
+        max-height: 60vh;
+    }
+
+    .shop-info-zone {
+        width: 100%;
+        padding: 0;
+    }
+
+    .shop-info-card {
+        margin-left: 0;
+    }
+}
