@@ -71,7 +71,8 @@ body {
         3px solid #2b2b2b;
 
     box-shadow:
-        15px 15px 0px #800000;
+        inset 0 0 12px rgba(0, 0, 0, 0.35),
+        0 0 0 3px #b18a60;
 
     padding:
         50px 40px;
@@ -428,7 +429,8 @@ body {
             35px 20px;
 
         box-shadow:
-            8px 8px 0px #800000;
+            inset 0 0 10px rgba(0, 0, 0, 0.3),
+            0 0 0 2px #b18a60;
     }
 
 
