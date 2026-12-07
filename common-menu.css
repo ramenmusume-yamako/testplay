@@ -103,7 +103,10 @@
 
 
 
-/* 5. メニュー本体（画面全体） */
+/* =========================================================
+   5. 食券メニュー本体
+========================================================= */
+
 .menu-content {
     position: fixed;
     top: 0;
@@ -112,59 +115,202 @@
     height: 100vh;
     height: 100dvh;
     z-index: 95;
-    background-color: #2b2b2b;
 
-    /* メニュー項目を画面の中央に配置 */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    /* 木目の机 */
+    background-color: #59391f;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(255, 220, 170, 0.07) 3px,
+            transparent 7px,
+            rgba(30, 15, 5, 0.12) 12px,
+            transparent 20px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(40, 20, 5, 0.12) 2px,
+            transparent 5px,
+            rgba(255, 220, 170, 0.05) 10px,
+            transparent 18px
+        ),
+        linear-gradient(120deg, #79502e, #4b2d19 55%, #684326);
 
+    /* 右からスライド */
     transform: translateX(100%);
-    transition: transform 0.4s;
-    overflow-y: auto;
+    transition: transform 0.55s ease-in-out;
+
+    overflow: hidden;
 }
 
+/* メニューを開いたとき */
 #menu-btn-check:checked ~ .menu-content {
     transform: translateX(0);
+    transition-delay: 0s;
 }
 
-/* 6. メニュー内のリスト */
+
+/* =========================================================
+   6. 食券の配置
+========================================================= */
+
 .menu-content ul {
+    position: relative;
     width: 100%;
+    height: 100%;
     padding: 0;
     margin: 0;
     list-style: none;
 }
 
-/* 各メニュー項目 */
+/* 食券の共通設定 */
 .menu-content ul li {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: clamp(210px, 27vw, 320px);
+
     border: none;
+
+    /* 最初は中央に重なる */
+    transform: translate(-50%, -50%) rotate(0deg);
+
+    /* 机が到着してから散らばる */
+    transition:
+        transform 0.75s cubic-bezier(0.2, 0.8, 0.25, 1);
+
+    z-index: 1;
 }
 
-/* メニューの文字 */
+/* 食券の共通デザイン */
 .menu-content ul li a {
-    display: block;
-    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     box-sizing: border-box;
+    width: 100%;
+    min-height: 115px;
+    padding: 25px 15px;
 
-    padding: 25px 20px;
+    background:
+        linear-gradient(135deg, #fffef6, #eee4ce);
 
-    color: #ffffff;
-    font-size:clamp(24px,4vw,48px);
+    border: 2px dashed #b9a98e;
+    box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.3);
+
+    color: #382719;
+    font-size: clamp(22px, 3vw, 32px);
     font-weight: bold;
     text-align: center;
     text-decoration: none;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background-color 0.2s;
 }
 
-/* 右側の矢印を消す */
+/* 食券の端に切り取り線風の装飾 */
 .menu-content ul li a::before {
-    display: none;
+    content: "・・・・・・・・・・・・";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 100%;
+    color: #c5b69b;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
 }
 
-/* マウスを合わせたとき */
+/* ホバーすると少し浮く */
 .menu-content ul li a:hover {
-    background-color: rgba(128, 0, 0, 0.3);
-    color: #f1c40f;
+    transform: translateY(-7px) scale(1.04);
+    background: #fff9e9;
+    color: #800000;
+
+    box-shadow: 5px 10px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   7. 食券が散らばる位置
+========================================================= */
+
+/* ホーム：左上 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
+    transform: translate(calc(-50% - 22vw), calc(-50% - 17vh)) rotate(-7deg);
+    transition-delay: 0.5s;
+}
+
+/* キャラ紹介：右上 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
+    transform: translate(calc(-50% + 22vw), calc(-50% - 17vh)) rotate(6deg);
+    transition-delay: 0.58s;
+}
+
+/* ミニゲーム：左下 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
+    transform: translate(calc(-50% - 22vw), calc(-50% + 17vh)) rotate(5deg);
+    transition-delay: 0.66s;
+}
+
+/* お知らせ：右下 */
+#menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
+    transform: translate(calc(-50% + 22vw), calc(-50% + 17vh)) rotate(-6deg);
+    transition-delay: 0.74s;
+}
+
+/* =========================================================
+   8. 閉じるときの動き
+========================================================= */
+
+/* 食券が先に中央へ戻る */
+#menu-btn-check:not(:checked) ~ .menu-content ul li {
+    transition-delay: 0s;
+}
+
+/* 木目は食券が戻ってから右へ移動 */
+#menu-btn-check:not(:checked) ~ .menu-content {
+    transition-delay: 0.75s;
+}
+
+
+/* =========================================================
+   9. スマホ用
+========================================================= */
+
+@media (max-width: 599px) {
+
+    .menu-content ul li {
+        width: min(42vw, 230px);
+    }
+
+    .menu-content ul li a {
+        min-height: 100px;
+        padding: 25px 8px;
+        font-size: 21px;
+    }
+
+    /* スマホでは少し内側に配置 */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
+        transform: translate(calc(-50% - 23vw), calc(-50% - 14vh)) rotate(-6deg);
+    }
+
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
+        transform: translate(calc(-50% + 23vw), calc(-50% - 14vh)) rotate(6deg);
+    }
+
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
+        transform: translate(calc(-50% - 23vw), calc(-50% + 14vh)) rotate(5deg);
+    }
+
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
+        transform: translate(calc(-50% + 23vw), calc(-50% + 14vh)) rotate(-5deg);
+    }
 }
 
 /* =========================================================
