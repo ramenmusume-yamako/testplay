@@ -1024,49 +1024,36 @@ body {
 }
 
 
+
 /* ==========================================================================
-   23. 木の板風デザイン
+   23. 木製掲示板デザイン
    ========================================================================== */
 
-/* 木の板本体 */
+/* 掲示板本体 */
 .news-card-box {
-    position: relative;
-
     background:
-        repeating-linear-gradient(
-            2deg,
-            transparent 0px,
-            rgba(255, 255, 255, 0.035) 2px,
-            transparent 4px,
-            rgba(0, 0, 0, 0.08) 7px,
-            transparent 10px
-        ),
-        repeating-linear-gradient(
-            0deg,
-            #805333 0px,
-            #805333 45px,
-            #704526 46px,
-            #704526 49px,
-            #895b38 50px,
-            #895b38 95px,
-            #704526 96px,
-            #704526 99px
+        linear-gradient(
+            135deg,
+            #8a603d,
+            #654127
         );
 
     border: 12px solid #4b2d19;
 
     box-shadow:
-        inset 0 0 20px rgba(0, 0, 0, 0.35),
-        0 0 0 3px #a77a4e,
+        inset 0 0 12px rgba(0, 0, 0, 0.35),
+        0 0 0 3px #b18a60,
         15px 15px 0 #800000;
 
-    color: #fff8e9;
+    padding: 50px 40px;
+
+    color: #2b2b2b;
 }
 
 
 /* 見出し */
 .sub-title {
-    color: #e8d4b5;
+    color: #f5e4c8;
 }
 
 .page-title {
@@ -1084,7 +1071,7 @@ body {
 }
 
 .news-filter select {
-    background-color: #f7ead1;
+    background: #fff8e9;
 
     border: 2px solid #4b2d19;
 
@@ -1092,49 +1079,118 @@ body {
 }
 
 
-/* お知らせの区切り線 */
+/* お知らせリスト */
+.news-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+    padding: 5px 0;
+}
+
+
+/* お知らせの紙 */
 .news-item {
-    border-bottom: 1px dashed rgba(255, 244, 220, 0.5);
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 30px 25px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #f1e6cf
+        );
+
+    border: 1px solid #d3c4a7;
+
+    box-shadow:
+        3px 4px 0 rgba(0, 0, 0, 0.2);
+
+    border-radius: 1px;
 }
 
 
-/* 日付 */
+/* 紙の上部にある画鋲 */
+.news-item::before {
+    content: "";
+
+    position: absolute;
+
+    top: 9px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ff9999,
+            #b51f1f 65%,
+            #741010
+        );
+
+    box-shadow:
+        1px 2px 2px rgba(0, 0, 0, 0.35);
+}
+
+
+/* 日付とカテゴリー */
+.news-meta {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
 .news-date {
-    color: #f0dfc2;
+    color: #665442;
 }
 
 
-/* お知らせタイトル */
+/* タイトル */
 .news-item-title {
-    color: #fff8e9;
+    color: #2b2b2b;
 
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px dashed #b9a98e;
+
+    padding-bottom: 8px;
 }
 
 
 /* 詳細を開く案内 */
 .toggle-icon {
-    color: #f4d18d;
+    color: #800000;
 }
 
 
-/* カテゴリーラベル */
-.news-label {
-    border-radius: 2px;
-
-    box-shadow: 1px 2px 2px rgba(0, 0, 0, 0.2);
+/* 画像 */
+.news-title-img-wrap {
+    border-radius: 0;
 }
 
-
-/* お知らせ画像 */
 .news-title-img {
-    border: 3px solid #4b2d19;
+    border: 2px solid #c5b79e;
 
-    border-radius: 2px;
+    border-radius: 0;
 }
 
 
-/* 該当するお知らせがない場合 */
+/* お知らせがない場合 */
 .news-empty {
     color: #fff4dc;
 }
@@ -1142,7 +1198,7 @@ body {
 
 /* はんこ */
 .hanko {
-    background: rgba(255, 248, 233, 0.08);
+    color: #d32f2f;
 }
 
 
@@ -1150,14 +1206,22 @@ body {
 @media (max-width: 599px) {
 
     .news-card-box {
-        padding: 35px 20px;
+        padding: 35px 16px;
 
         border-width: 8px;
 
         box-shadow:
-            inset 0 0 15px rgba(0, 0, 0, 0.35),
-            0 0 0 2px #a77a4e,
+            inset 0 0 10px rgba(0, 0, 0, 0.3),
+            0 0 0 2px #b18a60,
             8px 8px 0 #800000;
+    }
+
+    .news-list {
+        gap: 18px;
+    }
+
+    .news-item {
+        padding: 28px 15px 20px;
     }
 
 }
