@@ -50,7 +50,6 @@ body {
    3. ページ全体のレイアウト
 ========================================================= */
 
-/* キャラクター画像と紹介カードを縦に並べる */
 .menu-container {
     display: flex;
     flex-direction: column;
@@ -73,6 +72,17 @@ body {
     min-width: 0;
 
     text-align: center;
+
+    /* キャラクター画像の3D回転用 */
+    perspective: 1000px;
+}
+
+/* 回転する画像の枠 */
+.chara-art-card {
+    display: inline-block;
+
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
 }
 
 .chara-img {
@@ -103,9 +113,13 @@ body {
 .shop-info-card-wrapper {
     position: relative;
     width: 100%;
-    perspective: 1200px;
+
+    /* 切り替えボタンの3D回転用 */
+    perspective: 1000px;
 }
 
+/* 店舗情報カード
+   ※このカード自体は回転させない */
 .shop-info-card {
     padding: 40px;
 
@@ -115,57 +129,13 @@ body {
     box-shadow: 15px 15px 0 #d6b615;
 
     box-sizing: border-box;
-
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
 }
 
 
 /* =========================================================
-   6. Introduction のタイトル・切り替えボタン
+   6. Introduction のタイトル
 ========================================================= */
 
-/* タイトルと切り替えボタンを横並びにする */
-/* 切り替えボタン */
-.chara-switch-button {
-    position: absolute;
-
-    top: -35px;
-    left: 0;
-
-    z-index: 10;
-
-    display: block;
-    width: 90px;
-
-    padding: 0;
-
-    background: none;
-    border: none;
-
-    cursor: pointer;
-}
-
-.chara-switch-button img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    object-fit: contain;
-}
-
-/* ボタンの画像 */
-.chara-switch-button img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    object-fit: contain;
-}
-
-/* Introduction */
 .shop-info-title {
     display: inline-block;
 
@@ -180,7 +150,43 @@ body {
 
 
 /* =========================================================
-   7. キャラクター紹介
+   7. キャラクター切り替えボタン
+========================================================= */
+
+.chara-switch-button {
+    position: absolute;
+
+    top: -25px;
+    left: 0;
+
+    z-index: 10;
+
+    display: block;
+    width: 90px;
+
+    padding: 0;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.chara-switch-button img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   8. キャラクター紹介
 ========================================================= */
 
 .character-introduction {
@@ -209,7 +215,7 @@ body {
 
 
 /* =========================================================
-   8. 店舗情報のタイトル
+   9. 店舗情報のタイトル
 ========================================================= */
 
 .shop-section-title {
@@ -224,7 +230,7 @@ body {
 
 
 /* =========================================================
-   9. 店舗紹介
+   10. 店舗紹介
 ========================================================= */
 
 .shop-introduction {
@@ -233,7 +239,6 @@ body {
 
     gap: 45px;
 }
-
 
 /* メインの店舗写真 */
 .shop-main-photo {
@@ -252,7 +257,6 @@ body {
     border: 2px solid #2b2b2b;
     box-sizing: border-box;
 }
-
 
 /* 店舗紹介文 */
 .shop-introduction-text {
@@ -278,7 +282,7 @@ body {
 
 
 /* =========================================================
-   10. HP・Xの画像ボタン
+   11. HP・Xの画像ボタン
 ========================================================= */
 
 .shop-image-buttons {
@@ -314,7 +318,7 @@ body {
 
 
 /* =========================================================
-   11. 店舗写真スライダー
+   12. 店舗写真スライダー
 ========================================================= */
 
 .shop-photo-slider {
@@ -345,7 +349,7 @@ body {
 
 
 /* =========================================================
-   12. おすすめメニュー
+   13. おすすめメニュー
 ========================================================= */
 
 .recommend-area {
@@ -356,7 +360,6 @@ body {
     gap: 25px;
     margin: 55px 0;
 }
-
 
 /* キャラクター画像 */
 .recommend-image {
@@ -374,7 +377,6 @@ body {
 
     object-fit: contain;
 }
-
 
 /* 吹き出し */
 .recommend-bubble {
@@ -405,7 +407,6 @@ body {
     font-weight: bold;
 }
 
-
 /* 吹き出しのしっぽ */
 .recommend-bubble::after {
     content: "";
@@ -427,7 +428,7 @@ body {
 
 
 /* =========================================================
-   13. Googleマップ
+   14. Googleマップ
 ========================================================= */
 
 .map-area {
@@ -466,20 +467,10 @@ body {
 
 
 /* =========================================================
-   14. スマホ・タブレット
+   15. スマホ・タブレット
 ========================================================= */
 
 @media (max-width: 768px) {
-
-    .chara-switch-button {
-        width: 70px;
-        top: -28px;
-    }
-
-    /* 切り替えボタン */
-    .chara-switch-button {
-        width: 70px;
-    }
 
     /* 戻るボタン */
     .home-btn {
@@ -488,7 +479,6 @@ body {
 
         font-size: 0.9rem;
     }
-
 
     /* ページ全体 */
     .menu-container {
@@ -501,7 +491,6 @@ body {
         box-sizing: border-box;
     }
 
-
     /* キャラクター画像 */
     .menu-visual {
         min-width: 0;
@@ -510,7 +499,6 @@ body {
     .chara-img {
         max-height: 60vh;
     }
-
 
     /* 紹介カード */
     .shop-info-zone {
@@ -526,12 +514,16 @@ body {
         box-shadow: 8px 8px 0 #d6b615;
     }
 
+    /* 切り替えボタン */
+    .chara-switch-button {
+        width: 70px;
+        top: -20px;
+    }
 
     /* キャラクター名 */
     .chara-name {
         font-size: 2.2rem;
     }
-
 
     /* 店舗紹介 */
     .shop-introduction {
@@ -543,14 +535,12 @@ body {
         width: 100%;
     }
 
-
     /* HP・Xボタン */
     .shop-image-buttons {
         justify-content: flex-start;
 
         margin-left: 0;
     }
-
 
     /* 店舗写真スライダー */
     .shop-photo-slider {
@@ -581,7 +571,6 @@ body {
         border: none;
     }
 
-
     /* おすすめメニュー */
     .recommend-area {
         gap: 10px;
@@ -600,7 +589,6 @@ body {
         font-size: 1.2rem;
     }
 
-
     /* Googleマップ */
     .map-area {
         margin-top: 40px;
@@ -608,52 +596,5 @@ body {
 
     .map-iframe-wrapper {
         aspect-ratio: 1 / 1.1;
-    }
-
-}
-
-/* カードとボタンの配置 */
-.shop-info-card-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-/* キャラ画像の裏返し用 */
-.chara-art-card {
-    display: inline-block;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
-}
-
-/* 切り替えボタン */
-.chara-switch-button {
-    position: absolute;
-    top: -25px;
-    left: 0;
-
-    width: 90px;
-    padding: 0;
-
-    background: none;
-    border: none;
-    cursor: pointer;
-
-    z-index: 1;
-
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
-}
-
-.chara-switch-button img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* スマホ */
-@media (max-width: 768px) {
-    .chara-switch-button {
-        width: 70px;
-        top: -20px;
     }
 }
