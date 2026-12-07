@@ -611,3 +611,49 @@ body {
     }
 
 }
+
+/* カードとボタンの配置 */
+.shop-info-card-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* キャラ画像の裏返し用 */
+.chara-art-card {
+    display: inline-block;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+/* 切り替えボタン */
+.chara-switch-button {
+    position: absolute;
+    top: -25px;
+    left: 0;
+
+    width: 90px;
+    padding: 0;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    z-index: 1;
+
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.chara-switch-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* スマホ */
+@media (max-width: 768px) {
+    .chara-switch-button {
+        width: 70px;
+        top: -20px;
+    }
+}

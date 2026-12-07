@@ -17,7 +17,9 @@
     <div class="menu-container">
         
         <div class="menu-visual">
-            <img src="meana.png" alt="メーナ　立ち絵" class="chara-img">
+            <div class="chara-art-card" id="chara-art-card">
+                <img src="meana.png" alt="メーナ 立ち絵" class="chara-img">
+            </div>
         </div>
 
     <!-- 店舗情報 -->
@@ -26,11 +28,9 @@
     
     <div class="shop-info-card-wrapper">
 
-        <!-- 切り替えボタン -->
         <button type="button" class="chara-switch-button" id="chara-switch-button">
             <img src="dataButton.png" alt="設定資料を表示">
         </button>
-
         <div class="shop-info-card" id="shop-info-card">
 
             <h2 class="shop-info-title">
@@ -350,6 +350,65 @@ switchButton.addEventListener('click', function() {
 
 });
 
+</script>
+
+<script>
+const charaImage = document.querySelector('.chara-img');
+const charaCard = document.querySelector('#chara-art-card');
+
+const switchButton = document.querySelector('#chara-switch-button');
+const switchButtonImage = switchButton.querySelector('img');
+
+let showingData = false;
+let isTurning = false;
+
+switchButton.addEventListener('click', function() {
+
+    // 回転中の連続クリックを防止
+    if (isTurning) return;
+
+    isTurning = true;
+
+    // キャラ画像とボタンを同時に裏返す
+    const targets = [charaCard, switchButton];
+
+    targets.forEach(function(element) {
+        element.style.transition = 'transform 0.25s ease-in';
+        element.style.transform = 'rotateY(90deg)';
+    });
+
+    // 横向きになったタイミングで画像を交換
+    setTimeout(function() {
+
+        showingData = !showingData;
+
+        if (showingData) {
+            charaImage.src = 'meana-data.png';
+            charaImage.alt = 'メーナ 設定資料';
+
+            switchButtonImage.src = 'characterButton.png';
+            switchButtonImage.alt = '立ち絵を表示';
+
+        } else {
+            charaImage.src = 'meana.png';
+            charaImage.alt = 'メーナ 立ち絵';
+
+            switchButtonImage.src = 'dataButton.png';
+            switchButtonImage.alt = '設定資料を表示';
+        }
+
+        // 回転を戻す
+        targets.forEach(function(element) {
+            element.style.transition = 'transform 0.25s ease-out';
+            element.style.transform = 'rotateY(0deg)';
+        });
+
+        setTimeout(function() {
+            isTurning = false;
+        }, 250);
+
+    }, 250);
+});
 </script>
 
 </body>
