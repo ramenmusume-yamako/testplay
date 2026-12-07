@@ -24,20 +24,18 @@
 <div class="shop-info-zone">
 
     
-    <div class="shop-info-card">
+    <div class="shop-info-card-wrapper">
 
-        <!-- 立ち絵・設定資料の切り替えボタン -->
-        <div class="shop-info-header">
+        <!-- 切り替えボタン -->
+        <button type="button" class="chara-switch-button" id="chara-switch-button">
+            <img src="dataButton.png" alt="設定資料を表示">
+        </button>
 
-            <button type="button" class="chara-switch-button" id="chara-switch-button">
-                <img src="dataButton.png" alt="設定資料を表示">
-            </button>
+        <div class="shop-info-card" id="shop-info-card">
 
             <h2 class="shop-info-title">
                 Introduction
             </h2>
-
-        </div>
 
         <!-- キャラクター紹介 -->
         <div class="character-introduction">
@@ -298,47 +296,57 @@ photoTrack.addEventListener('touchend', function(event) {
 
 <script>
 
-// 立ち絵の画像
 const charaImage = document.querySelector('.chara-img');
-
-// 切り替えボタン
 const switchButton = document.querySelector('#chara-switch-button');
-
-// ボタンの中にある画像
 const switchButtonImage = switchButton.querySelector('img');
+const infoCard = document.querySelector('#shop-info-card');
 
-// 現在、設定資料を表示しているかどうか
 let showingData = false;
+let isTurning = false;
 
-
-// ボタンを押したとき
 switchButton.addEventListener('click', function() {
 
-    // 表示状態を反転させる
-    showingData = !showingData;
+    // アニメーション中は連続で押せないようにする
+    if (isTurning) return;
 
+    isTurning = true;
 
-    if (showingData) {
+    // カードを裏返す
+    infoCard.style.transition = 'transform 0.3s ease-in';
+    infoCard.style.transform = 'rotateY(90deg)';
 
-        // 設定資料を表示
-        charaImage.src = 'meana-data.png';
-        charaImage.alt = 'メーナ 設定資料';
+    setTimeout(function() {
 
-        // ボタンを立ち絵用に変更
-        switchButtonImage.src = 'characterButton.png';
-        switchButtonImage.alt = '立ち絵を表示';
+        // 表示内容を切り替える
+        showingData = !showingData;
 
-    } else {
+        if (showingData) {
 
-        // 立ち絵を表示
-        charaImage.src = 'meana.png';
-        charaImage.alt = 'メーナ 立ち絵';
+            charaImage.src = 'meana-data.png';
+            charaImage.alt = 'メーナ 設定資料';
 
-        // ボタンを資料用に変更
-        switchButtonImage.src = 'dataButton.png';
-        switchButtonImage.alt = '設定資料を表示';
+            switchButtonImage.src = 'characterButton.png';
+            switchButtonImage.alt = '立ち絵を表示';
 
-    }
+        } else {
+
+            charaImage.src = 'meana.png';
+            charaImage.alt = 'メーナ 立ち絵';
+
+            switchButtonImage.src = 'dataButton.png';
+            switchButtonImage.alt = '設定資料を表示';
+
+        }
+
+        // 裏返った状態から戻す
+        infoCard.style.transition = 'transform 0.3s ease-out';
+        infoCard.style.transform = 'rotateY(0deg)';
+
+        setTimeout(function() {
+            isTurning = false;
+        }, 300);
+
+    }, 300);
 
 });
 
