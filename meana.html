@@ -465,18 +465,16 @@
          11. キャラクター画像・ボタン切り替え
     ====================================================== -->
 
+    
     <script>
 
         (function() {
 
             const charaImage = document.querySelector(".chara-img");
-
             const charaCard = document.querySelector("#chara-art-card");
 
             const switchButton = document.querySelector("#chara-switch-button");
-
             const switchButtonImage = switchButton.querySelector("img");
-
 
             let showingData = false;
             let isTurning = false;
@@ -485,38 +483,29 @@
             // ボタンを押したとき
             switchButton.addEventListener("click", function() {
 
-                // 回転中の連続クリックを防ぐ
+                // アニメーション中の連続クリックを防ぐ
                 if (isTurning) return;
 
                 isTurning = true;
 
 
-                // 回転させる対象
-                const targets = [
-                    charaCard,
-                    switchButton
-                ];
+                // キャラクター画像だけを回転
+                charaCard.style.transition = "transform 0.25s ease-in";
+                charaCard.style.transform = "rotateY(90deg)";
 
 
-                // 画像とボタンを同時に回転
-                targets.forEach(function(element) {
-
-                    element.style.transition = "transform 0.25s ease-in";
-
-                    element.style.transform = "rotateY(90deg)";
-
-                });
+                // ボタンを少し拡大
+                switchButton.style.transition = "transform 0.15s ease-out";
+                switchButton.style.transform = "scale(1.15)";
 
 
-                // 横向きになったタイミングで画像を交換
+                // 画像を切り替える
                 setTimeout(function() {
 
                     showingData = !showingData;
 
-
                     if (showingData) {
 
-                        // 設定資料に変更
                         charaImage.src = "meana-data.png";
                         charaImage.alt = "メーナ 設定資料";
 
@@ -525,7 +514,6 @@
 
                     } else {
 
-                        // 立ち絵に変更
                         charaImage.src = "meana.png";
                         charaImage.alt = "メーナ 立ち絵";
 
@@ -535,17 +523,17 @@
                     }
 
 
-                    // 回転を元に戻す
-                    targets.forEach(function(element) {
-
-                        element.style.transition = "transform 0.25s ease-out";
-
-                        element.style.transform = "rotateY(0deg)";
-
-                    });
+                    // キャラクター画像を正面に戻す
+                    charaCard.style.transition = "transform 0.25s ease-out";
+                    charaCard.style.transform = "rotateY(0deg)";
 
 
-                    // 回転終了
+                    // ボタンを元の大きさに戻す
+                    switchButton.style.transition = "transform 0.2s ease-in-out";
+                    switchButton.style.transform = "scale(1)";
+
+
+                    // アニメーション終了
                     setTimeout(function() {
 
                         isTurning = false;
@@ -559,6 +547,7 @@
         })();
 
     </script>
+
 
 </body>
 </html>

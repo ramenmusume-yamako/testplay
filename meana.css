@@ -156,7 +156,8 @@ body {
 .chara-switch-button {
     position: absolute;
 
-    top: -25px;
+    /* カードより上に配置 */
+    top: -65px;
     left: 0;
 
     z-index: 10;
@@ -171,9 +172,10 @@ body {
 
     cursor: pointer;
 
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
+    transform: scale(1);
+    transform-origin: center center;
 }
+
 
 .chara-switch-button img {
     display: block;
@@ -517,7 +519,7 @@ body {
     /* 切り替えボタン */
     .chara-switch-button {
         width: 70px;
-        top: -20px;
+        top: -50px;
     }
 
     /* キャラクター名 */
