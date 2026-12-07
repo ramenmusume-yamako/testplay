@@ -157,7 +157,7 @@ body {
     position: absolute;
 
     /* カードより上に配置 */
-    top: -65px;
+    top: -105px;
     left: 0;
 
     z-index: 10;
@@ -519,7 +519,7 @@ body {
     /* 切り替えボタン */
     .chara-switch-button {
         width: 70px;
-        top: -50px;
+        top: -90px;
     }
 
     /* キャラクター名 */
