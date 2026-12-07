@@ -17,7 +17,7 @@
     <div class="menu-container">
         
         <div class="menu-visual">
-            <img src="meana-data.png" alt="メーナ　立ち絵" class="chara-img">
+            <img src="meana.png" alt="メーナ　立ち絵" class="chara-img">
         </div>
 
     <!-- 店舗情報 -->
@@ -26,9 +26,18 @@
     
     <div class="shop-info-card">
 
-        <h2 class="shop-info-title">
-            Introduction
-        </h2>
+        <!-- 立ち絵・設定資料の切り替えボタン -->
+        <div class="shop-info-header">
+
+            <button type="button" class="chara-switch-button" id="chara-switch-button">
+                <img src="dataButton.png" alt="設定資料を表示">
+            </button>
+
+            <h2 class="shop-info-title">
+                Introduction
+            </h2>
+
+        </div>
 
         <!-- キャラクター紹介 -->
         <div class="character-introduction">
@@ -283,6 +292,54 @@ photoTrack.addEventListener('touchend', function(event) {
     }
 
     startAutoSlide();
+});
+
+</script>
+
+<script>
+
+// 立ち絵の画像
+const charaImage = document.querySelector('.chara-img');
+
+// 切り替えボタン
+const switchButton = document.querySelector('#chara-switch-button');
+
+// ボタンの中にある画像
+const switchButtonImage = switchButton.querySelector('img');
+
+// 現在、設定資料を表示しているかどうか
+let showingData = false;
+
+
+// ボタンを押したとき
+switchButton.addEventListener('click', function() {
+
+    // 表示状態を反転させる
+    showingData = !showingData;
+
+
+    if (showingData) {
+
+        // 設定資料を表示
+        charaImage.src = 'meana-data.png';
+        charaImage.alt = 'メーナ 設定資料';
+
+        // ボタンを立ち絵用に変更
+        switchButtonImage.src = 'characterButton.png';
+        switchButtonImage.alt = '立ち絵を表示';
+
+    } else {
+
+        // 立ち絵を表示
+        charaImage.src = 'meana.png';
+        charaImage.alt = 'メーナ 立ち絵';
+
+        // ボタンを資料用に変更
+        switchButtonImage.src = 'dataButton.png';
+        switchButtonImage.alt = '設定資料を表示';
+
+    }
+
 });
 
 </script>
