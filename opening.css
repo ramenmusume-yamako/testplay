@@ -1,0 +1,309 @@
+
+/* =========================================================
+   ラーメン屋さんの入店オープニング演出
+========================================================= */
+
+/* 画面全体を覆う背景 */
+#ramen-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #70503a 0%, #2b1c14 75%);
+
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* お店の入口全体 */
+.opening-scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    transform: scale(1);
+}
+
+/* =========================================================
+   のれん
+========================================================= */
+
+.opening-noren {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: min(76vw, 560px);
+    height: clamp(75px, 16vh, 130px);
+
+    background: #800000;
+    border: 5px solid #4a1710;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+
+    color: #fff5df;
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: bold;
+    letter-spacing: 0.2em;
+
+    z-index: 2;
+}
+
+/* のれんの縦の切れ目 */
+.opening-noren::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 3px;
+    height: 100%;
+
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================================
+   入口の枠
+========================================================= */
+
+.opening-door-frame {
+    position: relative;
+
+    width: min(76vw, 560px);
+    height: min(65vh, 570px);
+
+    margin-top: 100px;
+
+    overflow: hidden;
+
+    background: #1b100b;
+    border: 12px solid #3b2115;
+    box-shadow:
+        0 0 0 5px #8b603d,
+        0 18px 35px rgba(0, 0, 0, 0.55);
+
+    perspective: 900px;
+}
+
+/* 扉の奥に見える店内 */
+.opening-inside {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at 50% 30%, #f8d58c 0%, #a65e28 45%, #382016 100%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #fff0c8;
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: clamp(20px, 5vw, 36px);
+    letter-spacing: 0.15em;
+}
+
+/* =========================================================
+   木製の左右の扉
+========================================================= */
+
+.opening-door {
+    position: absolute;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 34px,
+            rgba(35, 15, 5, 0.35) 35px,
+            rgba(35, 15, 5, 0.35) 39px
+        ),
+        linear-gradient(
+            90deg,
+            #4b2818,
+            #895332 45%,
+            #57301c
+        );
+
+    border: 3px solid #29170e;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+
+    z-index: 3;
+}
+
+.opening-door-left {
+    left: 0;
+    border-right: 4px solid #28150c;
+}
+
+.opening-door-right {
+    right: 0;
+    border-left: 4px solid #28150c;
+}
+
+/* 扉の取っ手 */
+.opening-door::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+
+    width: 12px;
+    height: 48px;
+
+    background: #d3a64f;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.opening-door-left::after {
+    right: 15px;
+}
+
+.opening-door-right::after {
+    left: 15px;
+}
+
+/* =========================================================
+   準備中の札
+========================================================= */
+
+.opening-sign {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: 50% -25px;
+
+    width: 150px;
+    padding: 17px 10px;
+
+    background: #f7e6bd;
+    border: 5px solid #6b3d20;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+
+    color: #800000;
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 0.1em;
+
+    z-index: 5;
+}
+
+/* 札を吊るす紐 */
+.opening-sign::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+
+    width: 3px;
+    height: 30px;
+
+    background: #d3b47c;
+}
+
+/* =========================================================
+   アニメーション
+========================================================= */
+
+/* 札が揺れる */
+#ramen-opening.is-playing .opening-sign {
+    animation:
+        sign-sway 0.55s ease-in-out 2,
+        sign-fly 0.65s ease-in 1.25s forwards;
+}
+
+@keyframes sign-sway {
+    0%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-50%) rotate(9deg);
+    }
+    75% {
+        transform: translateX(-50%) rotate(-9deg);
+    }
+}
+
+/* 札が飛んでいく */
+@keyframes sign-fly {
+    to {
+        transform: translate(220px, -350px) rotate(55deg);
+        opacity: 0;
+    }
+}
+
+/* 左右の扉が開く */
+#ramen-opening.is-playing .opening-door-left {
+    animation: door-left-open 1.15s cubic-bezier(0.7, 0, 0.2, 1) 1.85s forwards;
+}
+
+#ramen-opening.is-playing .opening-door-right {
+    animation: door-right-open 1.15s cubic-bezier(0.7, 0, 0.2, 1) 1.85s forwards;
+}
+
+@keyframes door-left-open {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes door-right-open {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* カメラが店内へ進む */
+#ramen-opening.is-playing .opening-scene {
+    animation: camera-forward 1.4s ease-in 3s forwards;
+}
+
+@keyframes camera-forward {
+    to {
+        transform: scale(1.35);
+    }
+}
+
+/* 最後に画面全体が消える */
+#ramen-opening.is-playing {
+    animation: opening-fade 0.8s ease 4.3s forwards;
+}
+
+@keyframes opening-fade {
+    to {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* 動きを減らす設定の人には演出を省略 */
+@media (prefers-reduced-motion: reduce) {
+    #ramen-opening,
+    #ramen-opening * {
+        animation: none !important;
+    }
+}
