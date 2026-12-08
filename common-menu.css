@@ -237,7 +237,7 @@
 
 /* マウスを合わせたとき */
 .menu-content ul li a:hover {
-    transform: scale(1.06);
+    transform: translateY(-8px);
 }
 
 /* 食券の端に切り取り線風の装飾 */
