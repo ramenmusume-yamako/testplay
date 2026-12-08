@@ -619,3 +619,41 @@ body {
         aspect-ratio: 1 / 1.1;
     }
 }
+
+/* =========================================================
+   ページ全体に薄いロゴを表示
+========================================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+
+    /* 画面の中央に配置 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    /* ロゴの大きさ */
+    width: 70vw;
+    height: 70vw;
+    max-width: 900px;
+    max-height: 900px;
+
+    background-image: url("rogo.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    /* ロゴの薄さ */
+    opacity: 0.07;
+
+    /* 操作の邪魔をしない */
+    pointer-events: none;
+
+    z-index: -1;
+}
