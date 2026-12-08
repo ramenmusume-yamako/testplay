@@ -174,12 +174,12 @@
 
     border: none;
 
-    /* 最初は中央に重なる */
     transform: translate(-50%, -50%) rotate(0deg);
 
-    /* 机が到着してから散らばる */
     transition:
-        transform 0.75s cubic-bezier(0.2, 0.8, 0.25, 1);
+        top 0.8s ease,
+        left 0.8s ease,
+        transform 0.8s ease;
 
     z-index: 1;
 }
@@ -236,39 +236,39 @@
     box-shadow: 5px 10px 12px rgba(0, 0, 0, 0.35);
 }
 
-食/* =========================================================
-   7. 食券が散らばる位置（間隔を広げた配置）
+/* =========================================================
+   7. 食券の配置（重ならないジグザグ）
 ========================================================= */
 
 /* ホーム：左上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
-    transform:
-        translate(calc(-50% - 9vw), calc(-50% - 30vh))
-        rotate(-12deg);
+    top: 15%;
+    left: 28%;
+    transform: translate(-50%, -50%) rotate(-10deg);
     transition-delay: 0.5s;
 }
 
 /* キャラ紹介：右上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
-    transform:
-        translate(calc(-50% + 9vw), calc(-50% - 7vh))
-        rotate(7deg);
+    top: 38%;
+    left: 72%;
+    transform: translate(-50%, -50%) rotate(8deg);
     transition-delay: 0.58s;
 }
 
 /* ミニゲーム：左下 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
-    transform:
-        translate(calc(-50% - 5vw), calc(-50% + 16vh))
-        rotate(-7deg);
+    top: 63%;
+    left: 35%;
+    transform: translate(-50%, -50%) rotate(-7deg);
     transition-delay: 0.66s;
 }
 
 /* お知らせ：右下 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
-    transform:
-        translate(calc(-50% + 9vw), calc(-50% + 39vh))
-        rotate(5deg);
+    top: 86%;
+    left: 72%;
+    transform: translate(-50%, -50%) rotate(6deg);
     transition-delay: 0.74s;
 }
 
@@ -276,14 +276,17 @@
    8. 閉じるときの動き
 ========================================================= */
 
-/* 食券が先に中央へ戻る */
+/* 食券が中央に戻る */
 #menu-btn-check:not(:checked) ~ .menu-content ul li {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
     transition-delay: 0s;
 }
 
-/* 木目は食券が戻ってから右へ移動 */
+/* 食券が戻ってから木目が右へ移動 */
 #menu-btn-check:not(:checked) ~ .menu-content {
-    transition-delay: 0.75s;
+    transition-delay: 0.8s;
 }
 
 
@@ -294,7 +297,7 @@
 @media (max-width: 599px) {
 
     .menu-content ul li {
-        width: min(42vw, 230px);
+        width: 42vw;
     }
 
     .menu-content ul li a {
@@ -303,32 +306,32 @@
         font-size: 21px;
     }
 
-    /* ホーム：左上 */
+    /* ホーム */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
-        transform:
-            translate(calc(-50% - 8vw), calc(-50% - 28vh))
-            rotate(-12deg);
+        top: 14%;
+        left: 28%;
+        transform: translate(-50%, -50%) rotate(-10deg);
     }
 
-    /* キャラ紹介：右上 */
+    /* キャラ紹介 */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
-        transform:
-            translate(calc(-50% + 8vw), calc(-50% - 6vh))
-            rotate(7deg);
+        top: 38%;
+        left: 72%;
+        transform: translate(-50%, -50%) rotate(8deg);
     }
 
-    /* ミニゲーム：左下 */
+    /* ミニゲーム */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
-        transform:
-            translate(calc(-50% - 5vw), calc(-50% + 16vh))
-            rotate(-7deg);
+        top: 63%;
+        left: 35%;
+        transform: translate(-50%, -50%) rotate(-7deg);
     }
 
-    /* お知らせ：右下 */
+    /* お知らせ */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
-        transform:
-            translate(calc(-50% + 8vw), calc(-50% + 38vh))
-            rotate(5deg);
+        top: 87%;
+        left: 72%;
+        transform: translate(-50%, -50%) rotate(6deg);
     }
 }
 
