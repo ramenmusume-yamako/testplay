@@ -236,30 +236,30 @@
     box-shadow: 5px 10px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* =========================================================
-   7. 食券が散らばる位置（ジグザグ配置）
+食/* =========================================================
+   7. 食券が散らばる位置（間隔を広げた配置）
 ========================================================= */
 
 /* ホーム：左上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
     transform:
-        translate(calc(-50% - 9vw), calc(-50% - 18vh))
+        translate(calc(-50% - 9vw), calc(-50% - 30vh))
         rotate(-12deg);
     transition-delay: 0.5s;
 }
 
-/* キャラ紹介：右寄り・中央上 */
+/* キャラ紹介：右上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
     transform:
-        translate(calc(-50% + 9vw), calc(-50% - 1vh))
+        translate(calc(-50% + 9vw), calc(-50% - 7vh))
         rotate(7deg);
     transition-delay: 0.58s;
 }
 
-/* ミニゲーム：左寄り・中央下 */
+/* ミニゲーム：左下 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
     transform:
-        translate(calc(-50% - 5vw), calc(-50% + 15vh))
+        translate(calc(-50% - 5vw), calc(-50% + 16vh))
         rotate(-7deg);
     transition-delay: 0.66s;
 }
@@ -267,7 +267,7 @@
 /* お知らせ：右下 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
     transform:
-        translate(calc(-50% + 9vw), calc(-50% + 32vh))
+        translate(calc(-50% + 9vw), calc(-50% + 39vh))
         rotate(5deg);
     transition-delay: 0.74s;
 }
@@ -304,32 +304,32 @@
     }
 
     /* ホーム：左上 */
-#menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
-    transform:
-        translate(calc(-50% - 8vw), calc(-50% - 19vh))
-        rotate(-12deg);
-}
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
+        transform:
+            translate(calc(-50% - 8vw), calc(-50% - 28vh))
+            rotate(-12deg);
+    }
 
-/* キャラ紹介：右寄り */
-#menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
-    transform:
-        translate(calc(-50% + 8vw), calc(-50% - 1vh))
-        rotate(7deg);
-}
+    /* キャラ紹介：右上 */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
+        transform:
+            translate(calc(-50% + 8vw), calc(-50% - 6vh))
+            rotate(7deg);
+    }
 
-/* ミニゲーム：左寄り */
-#menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
-    transform:
-        translate(calc(-50% - 5vw), calc(-50% + 16vh))
-        rotate(-7deg);
-}
+    /* ミニゲーム：左下 */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
+        transform:
+            translate(calc(-50% - 5vw), calc(-50% + 16vh))
+            rotate(-7deg);
+    }
 
-/* お知らせ：右下 */
-#menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
-    transform:
-        translate(calc(-50% + 8vw), calc(-50% + 33vh))
-        rotate(5deg);
-}
+    /* お知らせ：右下 */
+    #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
+        transform:
+            translate(calc(-50% + 8vw), calc(-50% + 38vh))
+            rotate(5deg);
+    }
 }
 
 /* =========================================================
