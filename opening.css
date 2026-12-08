@@ -24,13 +24,12 @@
 /* お店の入口全体 */
 .opening-scene {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
     width: 100%;
     height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     transform: scale(1);
 }
@@ -41,19 +40,19 @@
 
 .opening-noren {
     position: absolute;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
+    top: 0;
+    left: 0;
+    transform: none;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    width: min(76vw, 560px);
-    height: clamp(75px, 16vh, 130px);
+    width: 100%;
+    height: 12vh;
 
     background: #800000;
-    border: 5px solid #4a1710;
+    border-bottom: 8px solid #4a1710;
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
 
     color: #fff5df;
@@ -83,22 +82,21 @@
 ========================================================= */
 
 .opening-door-frame {
-    position: relative;
+    position: absolute;
+    inset: 0;
 
-    width: min(76vw, 560px);
-    height: min(65vh, 570px);
+    width: 100%;
+    height: 100%;
 
-    margin-top: 100px;
-
+    margin: 0;
     overflow: hidden;
 
     background: #1b100b;
-    border: 12px solid #3b2115;
-    box-shadow:
-        0 0 0 5px #8b603d,
-        0 18px 35px rgba(0, 0, 0, 0.55);
 
-    perspective: 900px;
+    border: 12px solid #3b2115;
+    box-sizing: border-box;
+
+    perspective: 1200px;
 }
 
 /* 扉の奥に見える店内 */
@@ -184,45 +182,68 @@
 }
 
 /* =========================================================
-   準備中の札
+   A型の準備中看板
 ========================================================= */
 
 .opening-sign {
     position: absolute;
-    top: 22%;
+    top: auto;
+    bottom: 7%;
     left: 50%;
 
     transform: translateX(-50%) rotate(0deg);
-    transform-origin: 50% -25px;
+    transform-origin: center bottom;
 
-    width: 150px;
-    padding: 17px 10px;
+    width: clamp(120px, 22vw, 190px);
+    height: clamp(150px, 28vh, 230px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     background: #f7e6bd;
-    border: 5px solid #6b3d20;
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+    border: 7px solid #6b3d20;
+    border-bottom: 12px solid #4a2b19;
+
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
 
     color: #800000;
     font-family: "Hiragino Mincho ProN", serif;
-    font-size: 25px;
+    font-size: clamp(22px, 4vw, 32px);
     font-weight: bold;
     text-align: center;
     letter-spacing: 0.1em;
 
     z-index: 5;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        50% 82%,
+        0 100%
+    );
 }
 
-/* 札を吊るす紐 */
-.opening-sign::before {
+/* 看板の脚 */
+.opening-sign::before,
+.opening-sign::after {
     content: "";
     position: absolute;
-    left: 50%;
-    bottom: 100%;
+    top: 100%;
 
-    width: 3px;
-    height: 30px;
+    width: 10px;
+    height: 35px;
 
-    background: #d3b47c;
+    background: #6b3d20;
+}
+
+.opening-sign::before {
+    left: 15%;
+}
+
+.opening-sign::after {
+    right: 15%;
 }
 
 /* =========================================================
@@ -240,15 +261,16 @@
     0%, 100% {
         transform: translateX(-50%) rotate(0deg);
     }
+
     25% {
-        transform: translateX(-50%) rotate(9deg);
+        transform: translateX(-50%) rotate(7deg);
     }
+
     75% {
-        transform: translateX(-50%) rotate(-9deg);
+        transform: translateX(-50%) rotate(-7deg);
     }
 }
 
-/* 札が飛んでいく */
 @keyframes sign-fly {
     to {
         transform: translate(220px, -350px) rotate(55deg);
