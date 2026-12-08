@@ -39,47 +39,42 @@
         return;
     }
 
-    // ページの読み込み完了後に演出を準備
+    // オープニングを作成
     function startOpening() {
 
-        // 2秒待ってから入口を表示
-        setTimeout(() => {
+        const opening = document.createElement("div");
+        opening.id = "ramen-opening";
+        opening.setAttribute("aria-hidden", "true");
 
-            const opening = document.createElement("div");
-            opening.id = "ramen-opening";
-            opening.setAttribute("aria-hidden", "true");
+        opening.innerHTML = `
+            <div class="opening-scene">
 
-            opening.innerHTML = `
-                <div class="opening-scene">
+                <div class="opening-noren">
+                    ラーメン娘
+                </div>
 
-                    <div class="opening-noren">
-                        ラーメン娘
-                    </div>
+                <div class="opening-door-frame">
 
-                    <div class="opening-door-frame">
-
-                        <div class="opening-inside">
-                            いらっしゃいませ
-                        </div>
-
-                        <div class="opening-door opening-door-left"></div>
-                        <div class="opening-door opening-door-right"></div>
-
-                    </div>
-
-                    <div class="opening-sign">
-                        準備中
-                    </div>
+                    <div class="opening-door opening-door-left"></div>
+                    <div class="opening-door opening-door-right"></div>
 
                 </div>
-            `;
 
-            document.body.appendChild(opening);
+                <div class="opening-sign">
+                    準備中
+                </div>
+
+            </div>
+        `;
+
+        // まず扉を画面に表示する
+        document.body.appendChild(opening);
+
+        // 扉を表示したまま2秒待つ
+        setTimeout(() => {
 
             // アニメーション開始
-            requestAnimationFrame(() => {
-                opening.classList.add("is-playing");
-            });
+            opening.classList.add("is-playing");
 
             // 演出終了後に要素を削除
             setTimeout(() => {

@@ -301,7 +301,7 @@
 
 /* カメラが店内へ進む */
 #ramen-opening.is-playing .opening-scene {
-    animation: camera-forward 1.4s ease-in 3s forwards;
+    animation: camera-forward 1.4s ease-in 3.9s forwards;
 }
 
 @keyframes camera-forward {
@@ -312,7 +312,7 @@
 
 /* 最後に画面全体が消える */
 #ramen-opening.is-playing {
-    animation: opening-fade 0.8s ease 4.3s forwards;
+    animation: opening-fade 0.8s ease 5.3s forwards;
 }
 
 @keyframes opening-fade {
