@@ -280,11 +280,11 @@
 
 /* 左右の扉が開く */
 #ramen-opening.is-playing .opening-door-left {
-    animation: door-left-open 1.15s cubic-bezier(0.7, 0, 0.2, 1) 1.85s forwards;
+    animation: door-left-open 2s ease-in-out 1.85s forwards;
 }
 
 #ramen-opening.is-playing .opening-door-right {
-    animation: door-right-open 1.15s cubic-bezier(0.7, 0, 0.2, 1) 1.85s forwards;
+    animation: door-right-open 2s ease-in-out 1.85s forwards;
 }
 
 @keyframes door-left-open {
