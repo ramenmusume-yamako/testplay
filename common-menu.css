@@ -116,32 +116,41 @@
     height: 100dvh;
     z-index: 95;
 
-    /* 木目の机 */
-    background-color: #59391f;
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            transparent 0px,
-            rgba(255, 220, 170, 0.07) 3px,
-            transparent 7px,
-            rgba(30, 15, 5, 0.12) 12px,
-            transparent 20px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent 0px,
-            rgba(40, 20, 5, 0.12) 2px,
-            transparent 5px,
-            rgba(255, 220, 170, 0.05) 10px,
-            transparent 18px
-        ),
-        linear-gradient(120deg, #79502e, #4b2d19 55%, #684326);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    /* 右からスライド */
+    background: transparent;
+
     transform: translateX(100%);
     transition: transform 0.55s ease-in-out;
 
     overflow: hidden;
+}
+
+/* 木目の背景 */
+.menu-content::before {
+    content: "";
+    position: absolute;
+
+    width: 100vh;
+    height: 100vw;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+
+    background-image: url("mokume.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+#menu-btn-check:checked ~ .menu-content {
+    transform: translateX(0);
 }
 
 /* メニューを開いたとき */
@@ -163,14 +172,13 @@
     margin: 0;
     list-style: none;
 }
-
-/* 食券の共通設定 */
 .menu-content ul li {
     position: absolute;
     top: 50%;
     left: 50%;
 
-    width: clamp(210px, 27vw, 320px);
+    width: clamp(180px, 27vw, 300px);
+    height: 150px;
 
     border: none;
 
@@ -184,34 +192,52 @@
     z-index: 1;
 }
 
-/* 食券の共通デザイン */
+/* 食券の共通設定 */
 .menu-content ul li a {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: block;
 
-    box-sizing: border-box;
     width: 100%;
-    min-height: 115px;
-    padding: 25px 15px;
+    height: 150px;
 
-    background:
-        linear-gradient(135deg, #fffef6, #eee4ce);
+    padding: 0;
 
-    border: 2px dashed #b9a98e;
-    box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.3);
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
 
-    color: #382719;
-    font-size: clamp(22px, 3vw, 32px);
-    font-weight: bold;
-    text-align: center;
+    border: none;
+    box-shadow: none;
+
+    font-size: 0;
     text-decoration: none;
 
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s,
-        background-color 0.2s;
+    transition: transform 0.2s;
+}
+
+/* ホーム */
+.menu-content ul li:nth-child(1) a {
+    background-image: url("indexShoku.png");
+}
+
+/* キャラ紹介 */
+.menu-content ul li:nth-child(2) a {
+    background-image: url("characterShoku.png");
+}
+
+/* ミニゲーム */
+.menu-content ul li:nth-child(3) a {
+    background-image: url("gameShoku.png");
+}
+
+/* お知らせ */
+.menu-content ul li:nth-child(4) a {
+    background-image: url("newsShoku.png");
+}
+
+/* マウスを合わせたとき */
+.menu-content ul li a:hover {
+    transform: scale(1.06);
 }
 
 /* 食券の端に切り取り線風の装飾 */
