@@ -242,7 +242,7 @@
 
 /* ホーム：左上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
-    top: 15%;
+    top: 18%;
     left: 28%;
     transform: translate(-50%, -50%) rotate(-10deg);
     transition-delay: 0.5s;
@@ -250,7 +250,7 @@
 
 /* キャラ紹介：右上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
-    top: 38%;
+    top: 39%;
     left: 72%;
     transform: translate(-50%, -50%) rotate(8deg);
     transition-delay: 0.58s;
@@ -258,7 +258,7 @@
 
 /* ミニゲーム：左下 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
-    top: 63%;
+    top: 61%;
     left: 35%;
     transform: translate(-50%, -50%) rotate(-7deg);
     transition-delay: 0.66s;
@@ -266,7 +266,7 @@
 
 /* お知らせ：右下 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
-    top: 86%;
+    top: 82%;
     left: 72%;
     transform: translate(-50%, -50%) rotate(6deg);
     transition-delay: 0.74s;
@@ -308,28 +308,28 @@
 
     /* ホーム */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
-        top: 14%;
+        top: 17%;
         left: 28%;
         transform: translate(-50%, -50%) rotate(-10deg);
     }
 
     /* キャラ紹介 */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(2) {
-        top: 38%;
+        top: 39%;
         left: 72%;
         transform: translate(-50%, -50%) rotate(8deg);
     }
 
     /* ミニゲーム */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(3) {
-        top: 63%;
+        top: 61%;
         left: 35%;
         transform: translate(-50%, -50%) rotate(-7deg);
     }
 
     /* お知らせ */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(4) {
-        top: 87%;
+        top: 83%;
         left: 72%;
         transform: translate(-50%, -50%) rotate(6deg);
     }
