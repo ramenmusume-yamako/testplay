@@ -12,7 +12,7 @@
     <title>メーナ</title>
 </head>
 
-<body class="shoyu-theme">
+<body>
 
     <!-- =====================================================
          1. キャラ選択に戻るボタン
@@ -23,7 +23,6 @@
             キャラ選択<br>に戻る
         </a>
     </div>
-
 
     <!-- =====================================================
          2. ページ全体
@@ -43,7 +42,6 @@
             </div>
 
         </div>
-
 
         <!-- =================================================
              3. 店舗情報カード
@@ -65,14 +63,12 @@
                     >
                 </button>
 
-
                 <!-- 店舗情報カード -->
-                <div class="shop-info-card" id="shop-info-card">
+                <div class="shop-info-card">
 
                     <h2 class="shop-info-title">
                         Introduction
                     </h2>
-
 
                     <!-- =====================================
                          4. キャラクター紹介
@@ -94,7 +90,6 @@
 
                     </div>
 
-
                     <!-- =====================================
                          5. 店舗情報
                     ====================================== -->
@@ -102,7 +97,6 @@
                     <h3 class="shop-section-title">
                         店舗情報
                     </h3>
-
 
                     <!-- 店舗紹介 -->
                     <div class="shop-introduction">
@@ -114,7 +108,6 @@
                                 alt="店舗写真"
                             >
                         </div>
-
 
                         <!-- 店舗紹介文 -->
                         <div class="shop-introduction-text">
@@ -128,7 +121,6 @@
                                 こだわりの醤油ラーメンが人気のお店です。<br>
                                 ぜひ実際に足を運んでみてください！
                             </p>
-
 
                             <!-- HP・Xの画像ボタン -->
                             <div class="shop-image-buttons">
@@ -152,7 +144,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- =====================================
                          6. 店舗写真3枚
@@ -178,7 +169,6 @@
 
                     </div>
 
-
                     <!-- =====================================
                          7. おすすめメニュー
                     ====================================== -->
@@ -189,7 +179,6 @@
                         <div class="recommend-image">
                             <img src="meanar.png" alt="キャラクター">
                         </div>
-
 
                         <!-- 吹き出し -->
                         <div class="recommend-bubble">
@@ -205,7 +194,6 @@
                         </div>
 
                     </div>
-
 
                     <!-- =====================================
                          8. Googleマップ
@@ -258,7 +246,6 @@
             increment
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-
         const firebaseConfig = {
             apiKey: "AIzaSyD5HT-oNq3hFOLSpBqG19Vw7ZmmaEHPzSY",
             authDomain: "ramengirls-bd769.firebaseapp.com",
@@ -268,10 +255,8 @@
             appId: "1:211447953783:web:3d3ee33f78e0d830f48972"
         };
 
-
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-
 
         // セッションごとに1回だけPVをカウント
         (async function trackPV() {
@@ -279,7 +264,6 @@
             if (!sessionStorage.getItem("visited_session")) {
 
                 const today = new Date().toISOString().split("T")[0];
-
                 const pvRef = doc(db, "pv", today);
 
                 try {
@@ -322,7 +306,6 @@
 
             const mobileQuery = window.matchMedia("(max-width: 768px)");
 
-
             // 写真を表示する
             function showPhoto(index) {
 
@@ -333,14 +316,12 @@
 
             }
 
-
             // 自動スライドを停止
             function stopAutoSlide() {
 
                 clearTimeout(autoSlideTimer);
 
             }
-
 
             // 自動スライドを開始
             function startAutoSlide() {
@@ -357,7 +338,6 @@
 
             }
 
-
             // 次の写真へ
             function nextPhoto() {
 
@@ -371,7 +351,6 @@
                 startAutoSlide();
 
             }
-
 
             // スマホ・PCの切り替え
             function changeLayout() {
@@ -394,30 +373,24 @@
 
             }
 
-
             // 最初の画面サイズを確認
             changeLayout();
-
 
             // 画面サイズが切り替わったとき
             mobileQuery.addEventListener("change", changeLayout);
 
-
             // スワイプ操作
             let touchStartX = 0;
             let touchEndX = 0;
-
 
             photoTrack.addEventListener("touchstart", function(event) {
 
                 if (!mobileQuery.matches) return;
 
                 touchStartX = event.touches[0].clientX;
-
                 stopAutoSlide();
 
             });
-
 
             photoTrack.addEventListener("touchend", function(event) {
 
@@ -426,7 +399,6 @@
                 touchEndX = event.changedTouches[0].clientX;
 
                 const difference = touchStartX - touchEndX;
-
 
                 if (difference > 50) {
 
@@ -465,7 +437,6 @@
          11. キャラクター画像・ボタン切り替え
     ====================================================== -->
 
-    
     <script>
 
         (function() {
@@ -479,7 +450,6 @@
             let showingData = false;
             let isTurning = false;
 
-
             // ボタンを押したとき
             switchButton.addEventListener("click", function() {
 
@@ -488,16 +458,13 @@
 
                 isTurning = true;
 
-
                 // キャラクター画像だけを回転
                 charaCard.style.transition = "transform 0.25s ease-in";
                 charaCard.style.transform = "rotateY(90deg)";
 
-
                 // ボタンを少し拡大
                 switchButton.style.transition = "transform 0.15s ease-out";
                 switchButton.style.transform = "scale(1.15)";
-
 
                 // 画像を切り替える
                 setTimeout(function() {
@@ -522,16 +489,13 @@
 
                     }
 
-
                     // キャラクター画像を正面に戻す
                     charaCard.style.transition = "transform 0.25s ease-out";
                     charaCard.style.transform = "rotateY(0deg)";
 
-
                     // ボタンを元の大きさに戻す
                     switchButton.style.transition = "transform 0.2s ease-in-out";
                     switchButton.style.transform = "scale(1)";
-
 
                     // アニメーション終了
                     setTimeout(function() {
@@ -547,7 +511,6 @@
         })();
 
     </script>
-
 
 </body>
 </html>
