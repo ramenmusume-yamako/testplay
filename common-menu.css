@@ -415,3 +415,27 @@
     }
 
 }
+
+/* ホバーしても食券の画像を維持する */
+.menu-content ul li:nth-child(1) a:hover {
+    background: url("indexShoku.png") center / contain no-repeat !important;
+}
+
+.menu-content ul li:nth-child(2) a:hover {
+    background: url("characterShoku.png") center / contain no-repeat !important;
+}
+
+.menu-content ul li:nth-child(3) a:hover {
+    background: url("gameShoku.png") center / contain no-repeat !important;
+}
+
+.menu-content ul li:nth-child(4) a:hover {
+    background: url("newsShoku.png") center / contain no-repeat !important;
+}
+
+/* 浮き上がる動きだけ残す */
+.menu-content ul li a:hover {
+    transform: translateY(-8px);
+    filter: none;
+    opacity: 1;
+}
