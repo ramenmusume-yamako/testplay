@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -15,24 +14,22 @@
 <body>
 
     <!-- =====================================================
-         1. キャラ選択に戻るボタン
+    1. キャラ選択に戻るボタン
     ====================================================== -->
 
-    <div class="header-nav">
-        <a href="character.html" class="home-btn">
-            キャラ選択<br>に戻る
-        </a>
-    </div>
+    <a href="character.html" class="home-btn">
+        キャラ選択<br>に戻る
+    </a>
+
 
     <!-- =====================================================
-         2. ページ全体
+    2. ページ全体
     ====================================================== -->
 
     <div class="menu-container">
 
         <!-- キャラクター画像 -->
         <div class="menu-visual">
-
             <div class="chara-art-card" id="chara-art-card">
                 <img
                     src="meana.png"
@@ -40,15 +37,14 @@
                     class="chara-img"
                 >
             </div>
-
         </div>
 
+
         <!-- =================================================
-             3. 店舗情報カード
+        3. 店舗情報カード
         ================================================== -->
 
         <div class="shop-info-zone">
-
             <div class="shop-info-card-wrapper">
 
                 <!-- キャラクター画像切り替えボタン -->
@@ -63,6 +59,7 @@
                     >
                 </button>
 
+
                 <!-- 店舗情報カード -->
                 <div class="shop-info-card">
 
@@ -70,12 +67,12 @@
                         Introduction
                     </h2>
 
+
                     <!-- =====================================
-                         4. キャラクター紹介
+                    4. キャラクター紹介
                     ====================================== -->
 
                     <div class="character-introduction">
-
                         <h1 class="chara-name">
                             メーナ
                         </h1>
@@ -87,18 +84,17 @@
                         <p class="character-personality">
                             その活発さで周りも明るくする。
                         </p>
-
                     </div>
 
+
                     <!-- =====================================
-                         5. 店舗情報
+                    5. 店舗情報
                     ====================================== -->
 
                     <h3 class="shop-section-title">
                         店舗情報
                     </h3>
 
-                    <!-- 店舗紹介 -->
                     <div class="shop-introduction">
 
                         <!-- 店舗写真 -->
@@ -111,7 +107,6 @@
 
                         <!-- 店舗紹介文 -->
                         <div class="shop-introduction-text">
-
                             <h3 class="shop-name">
                                 ケンチャンラーメン
                             </h3>
@@ -124,7 +119,6 @@
 
                             <!-- HP・Xの画像ボタン -->
                             <div class="shop-image-buttons">
-
                                 <a
                                     href="https://81sta.jp/"
                                     class="image-button"
@@ -138,19 +132,17 @@
                                 >
                                     <img src="twitter.png" alt="X">
                                 </a>
-
                             </div>
-
                         </div>
 
                     </div>
 
+
                     <!-- =====================================
-                         6. 店舗写真3枚
+                    6. 店舗写真3枚
                     ====================================== -->
 
                     <div class="shop-photo-slider">
-
                         <div class="shop-photo-track">
 
                             <div class="shop-photo-slide">
@@ -166,11 +158,11 @@
                             </div>
 
                         </div>
-
                     </div>
 
+
                     <!-- =====================================
-                         7. おすすめメニュー
+                    7. おすすめメニュー
                     ====================================== -->
 
                     <div class="recommend-area">
@@ -182,40 +174,33 @@
 
                         <!-- 吹き出し -->
                         <div class="recommend-bubble">
-
                             <p>おすすめメニューは</p>
-
                             <p>
                                 <strong>中華そば</strong>
                             </p>
-
                             <p>だよ！</p>
-
                         </div>
 
                     </div>
 
+
                     <!-- =====================================
-                         8. Googleマップ
+                    8. Googleマップ
                     ====================================== -->
 
                     <div class="map-area">
-
                         <h3 class="map-title">
                             アクセス
                         </h3>
 
                         <div class="map-iframe-wrapper">
-
                             <iframe
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2033.653635609655!2d140.31149941246326!3d38.2632279585344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f8bb625bd3ab039%3A0xc417bf766437a7bd!2z44Kx44Oz44OB44Oj44Oz44Op44O844Oh44Oz5bGx5b2i!5e0!3m2!1sja!2sjp!4v1779682261027!5m2!1sja!2sjp"
                                 allowfullscreen
                                 loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
                             ></iframe>
-
                         </div>
-
                     </div>
 
                 </div>
@@ -223,7 +208,6 @@
 
             </div>
             <!-- shop-info-card-wrapper 終了 -->
-
         </div>
         <!-- shop-info-zone 終了 -->
 
@@ -232,13 +216,11 @@
 
 
     <!-- =====================================================
-         9. PVカウント（Firebase）
+    9. PVカウント（Firebase）
     ====================================================== -->
 
     <script type="module">
-
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-
         import {
             getFirestore,
             doc,
@@ -260,14 +242,11 @@
 
         // セッションごとに1回だけPVをカウント
         (async function trackPV() {
-
             if (!sessionStorage.getItem("visited_session")) {
-
                 const today = new Date().toISOString().split("T")[0];
                 const pvRef = doc(db, "pv", today);
 
                 try {
-
                     // 今日のカウントを1増やす
                     await setDoc(
                         pvRef,
@@ -276,28 +255,20 @@
                     );
 
                     sessionStorage.setItem("visited_session", "true");
-
                 } catch (e) {
-
                     console.error("PVカウントエラー:", e);
-
                 }
-
             }
-
         })();
-
     </script>
 
 
     <!-- =====================================================
-         10. 店舗写真スライダー
+    10. 店舗写真スライダー
     ====================================================== -->
 
     <script>
-
         (function() {
-
             const photoTrack = document.querySelector(".shop-photo-track");
             const photoSlides = document.querySelectorAll(".shop-photo-slide");
 
@@ -308,39 +279,28 @@
 
             // 写真を表示する
             function showPhoto(index) {
-
                 currentPhoto = index;
-
-                photoTrack.style.transform =
-                    `translateX(-${currentPhoto * 100}%)`;
-
+                photoTrack.style.transform = `translateX(-${currentPhoto * 100}%)`;
             }
 
             // 自動スライドを停止
             function stopAutoSlide() {
-
                 clearTimeout(autoSlideTimer);
-
             }
 
             // 自動スライドを開始
             function startAutoSlide() {
-
                 stopAutoSlide();
 
                 if (!mobileQuery.matches) return;
 
                 autoSlideTimer = setTimeout(function() {
-
                     nextPhoto();
-
                 }, 3000);
-
             }
 
             // 次の写真へ
             function nextPhoto() {
-
                 currentPhoto++;
 
                 if (currentPhoto >= photoSlides.length) {
@@ -349,28 +309,21 @@
 
                 showPhoto(currentPhoto);
                 startAutoSlide();
-
             }
 
             // スマホ・PCの切り替え
             function changeLayout() {
-
                 stopAutoSlide();
 
                 if (mobileQuery.matches) {
-
                     // スマホ：自動スライド開始
                     showPhoto(currentPhoto);
                     startAutoSlide();
-
                 } else {
-
                     // PC：3枚並べて表示
                     currentPhoto = 0;
                     photoTrack.style.transform = "translateX(0)";
-
                 }
-
             }
 
             // 最初の画面サイズを確認
@@ -384,63 +337,46 @@
             let touchEndX = 0;
 
             photoTrack.addEventListener("touchstart", function(event) {
-
                 if (!mobileQuery.matches) return;
 
                 touchStartX = event.touches[0].clientX;
                 stopAutoSlide();
-
             });
 
             photoTrack.addEventListener("touchend", function(event) {
-
                 if (!mobileQuery.matches) return;
 
                 touchEndX = event.changedTouches[0].clientX;
-
                 const difference = touchStartX - touchEndX;
 
                 if (difference > 50) {
-
                     // 左スワイプ
                     currentPhoto++;
-
                     if (currentPhoto >= photoSlides.length) {
                         currentPhoto = 0;
                     }
-
                     showPhoto(currentPhoto);
-
                 } else if (difference < -50) {
-
                     // 右スワイプ
                     currentPhoto--;
-
                     if (currentPhoto < 0) {
                         currentPhoto = photoSlides.length - 1;
                     }
-
                     showPhoto(currentPhoto);
-
                 }
 
                 startAutoSlide();
-
             });
-
         })();
-
     </script>
 
 
     <!-- =====================================================
-         11. キャラクター画像・ボタン切り替え
+    11. キャラクター画像・ボタン切り替え
     ====================================================== -->
 
     <script>
-
         (function() {
-
             const charaImage = document.querySelector(".chara-img");
             const charaCard = document.querySelector("#chara-art-card");
 
@@ -452,10 +388,8 @@
 
             // ボタンを押したとき
             switchButton.addEventListener("click", function() {
-
                 // アニメーション中の連続クリックを防ぐ
                 if (isTurning) return;
-
                 isTurning = true;
 
                 // キャラクター画像だけを回転
@@ -468,25 +402,20 @@
 
                 // 画像を切り替える
                 setTimeout(function() {
-
                     showingData = !showingData;
 
                     if (showingData) {
-
                         charaImage.src = "meana-data.png";
                         charaImage.alt = "メーナ 設定資料";
 
                         switchButtonImage.src = "characterButton.png";
                         switchButtonImage.alt = "立ち絵を表示";
-
                     } else {
-
                         charaImage.src = "meana.png";
                         charaImage.alt = "メーナ 立ち絵";
 
                         switchButtonImage.src = "dataButton.png";
                         switchButtonImage.alt = "設定資料を表示";
-
                     }
 
                     // キャラクター画像を正面に戻す
@@ -499,17 +428,11 @@
 
                     // アニメーション終了
                     setTimeout(function() {
-
                         isTurning = false;
-
                     }, 250);
-
                 }, 250);
-
             });
-
         })();
-
     </script>
 
 </body>
