@@ -186,6 +186,24 @@ body {
     object-fit: contain;
 }
 
+/* タップ案内 */
+.chara-switch-button::after {
+    content: "ここをタップ!";
+
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+
+    color: #800000;
+    font-size: 12px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
 
 /* =========================================================
    8. キャラクター紹介
