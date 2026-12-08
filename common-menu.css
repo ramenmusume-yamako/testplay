@@ -243,7 +243,7 @@
 /* ホーム：左上 */
 #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
     top: 20%;
-    left: 30%;
+    left: 37%;
     transform: translate(-50%, -50%) rotate(-10deg);
     transition-delay: 0.5s;
 }
@@ -309,7 +309,7 @@
     /* ホーム */
     #menu-btn-check:checked ~ .menu-content ul li:nth-child(1) {
         top: 19%;
-        left: 28%;
+        left: 35%;
         transform: translate(-50%, -50%) rotate(-10deg);
     }
 
