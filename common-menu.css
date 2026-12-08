@@ -159,13 +159,6 @@
     transition-delay: 0s;
 }
 
-.menu-content ul li a:hover {
-    filter: none;
-    opacity: 1;
-    background-color: transparent;
-    box-shadow: none;
-    transform: translateY(-8px);
-}
 
 
 /* =========================================================
@@ -243,11 +236,6 @@
     background-image: url("newsShoku.png");
 }
 
-/* マウスを合わせたとき */
-.menu-content ul li a:hover {
-    transform: translateY(-8px);
-}
-
 /* 食券の端に切り取り線風の装飾 */
 .menu-content ul li a::before {
     content: "・・・・・・・・・・・・";
@@ -259,15 +247,6 @@
     font-size: 10px;
     letter-spacing: 2px;
     text-align: center;
-}
-
-/* ホバーすると少し浮く */
-.menu-content ul li a:hover {
-    transform: translateY(-7px) scale(1.04);
-    background: #fff9e9;
-    color: #800000;
-
-    box-shadow: 5px 10px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* =========================================================
@@ -434,6 +413,27 @@
 }
 
 /* 浮き上がる動きだけ残す */
+.menu-content ul li a:hover {
+    transform: translateY(-8px);
+    filter: none;
+    opacity: 1;
+}
+
+/* =========================================================
+   食券だけを浮かせる
+========================================================= */
+
+/* 机の背景はホバーの影響を受けない */
+.menu-content::before {
+    pointer-events: none;
+}
+
+/* 食券の基本設定 */
+.menu-content ul li a {
+    transition: transform 0.25s ease;
+}
+
+/* 食券にマウスを合わせたとき */
 .menu-content ul li a:hover {
     transform: translateY(-8px);
     filter: none;
