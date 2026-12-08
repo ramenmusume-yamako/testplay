@@ -118,18 +118,17 @@ body {
     perspective: 1000px;
 }
 
-/* 店舗情報カード
-   ※このカード自体は回転させない */
-.shop-info-card {
-    padding: 40px;
+   /* 店舗情報カード */
+    .shop-info-card {
+        padding: 40px;
 
-    background: #ffffff;
+        background: transparent;
 
-    border: 3px solid #2b2b2b;
-    box-shadow: 15px 15px 0 #d6b615;
+        border: none;
+        box-shadow: none;
 
-    box-sizing: border-box;
-}
+        box-sizing: border-box;
+    }
 
 
 /* =========================================================
@@ -531,7 +530,9 @@ body {
     .shop-info-card {
         padding: 30px 20px;
 
-        box-shadow: 8px 8px 0 #d6b615;
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
 
     /* 切り替えボタン */
