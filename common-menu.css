@@ -159,6 +159,14 @@
     transition-delay: 0s;
 }
 
+.menu-content ul li a:hover {
+    filter: none;
+    opacity: 1;
+    background-color: transparent;
+    box-shadow: none;
+    transform: translateY(-8px);
+}
+
 
 /* =========================================================
    6. 食券の配置
