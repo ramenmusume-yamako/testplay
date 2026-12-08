@@ -639,8 +639,8 @@ body::before {
     transform: translate(-50%, -50%);
 
     /* ロゴの大きさ */
-    width: 70vw;
-    height: 70vw;
+    width: 50vw;
+    height: 50vw;
     max-width: 900px;
     max-height: 900px;
 
