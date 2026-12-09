@@ -12,15 +12,49 @@ body {
    3. メイン看板
    ========================================================================== */
 
+/* ==========================================================================
+   メイン看板
+   ========================================================================== */
+
 .shop-kanban {
     position: relative;
-    background-color: #800000;
     width: 100%;
     height: 380px;
     overflow: hidden;
+
+    /* 以前と同じ赤色 */
+    background-color: #800000;
+
+    /*
+       画像の3本の切り抜き部分から見える色
+       透明部分だけベージュが見えるようにする
+    */
+    background-image:
+        linear-gradient(to right,
+            transparent 25.3%,
+            #f7f3e9 25.3% 25.7%,
+            transparent 25.7%
+        ),
+        linear-gradient(to right,
+            transparent 49.8%,
+            #f7f3e9 49.8% 50.3%,
+            transparent 50.3%
+        ),
+        linear-gradient(to right,
+            transparent 74.9%,
+            #f7f3e9 74.9% 75.4%,
+            transparent 75.4%
+        );
+
+    /* 黒い線と影を削除 */
     border-bottom: none;
     box-shadow: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
 
 /* 背景画像 */
 .kanban-bg-img {
@@ -29,22 +63,26 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
 
-    min-width: 100%;
-    min-height: 100%;
+    /* 看板全体に引き伸ばす */
+    width: 100%;
+    height: 100%;
 
-    object-fit: cover;
+    /* coverによる切り抜きをやめる */
+    object-fit: fill;
 
-    opacity: 1;
+    /* 以前の色味に戻す */
+    opacity: 0.35;
     filter: none;
 
     z-index: 1;
     pointer-events: none;
 }
 
-/* レイヤー上：文字を乗せる透明な箱 */
+
+/* 文字 */
 .kanban-text-overlay {
     position: relative;
-    z-index: 2;                  /* レイヤー2番（画像の上に乗る） */
+    z-index: 2;
     text-align: center;
     padding: 20px;
 }
@@ -395,9 +433,11 @@ body::before {
     }
 
     .kanban-bg-img {
-        min-width: 100%;
-        min-height: 100%;
-        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        object-fit: fill;
     }
     
     .shop-title {
