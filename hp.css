@@ -16,16 +16,17 @@ body {
    メイン看板
    ========================================================================== */
 
+/* 看板全体 */
 .shop-kanban {
     position: relative;
     width: 100%;
     height: 380px;
     overflow: hidden;
 
-    /* 以前と同じ赤色 */
+    /* 透明部分から見せる色 */
     background-color: #f7f3e9;
 
-    /* 黒い線と影を削除 */
+    /* 下の黒い線と影を消す */
     border-bottom: none;
     box-shadow: none;
 
@@ -34,30 +35,27 @@ body {
     justify-content: center;
 }
 
-
-/* 背景画像 */
+/* 看板画像 */
 .kanban-bg-img {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 
+    /* 画像を切らずに引き伸ばす */
     width: 100%;
     height: 100%;
-
-    /* 画像を引き伸ばす */
     object-fit: fill;
 
-    /* 直った色味を維持 */
-    opacity: 0.35;
+    /* ここが重要 */
+    opacity: 1;
     filter: none;
 
     z-index: 1;
     pointer-events: none;
 }
 
-
-/* 文字 */
+/* 看板の文字 */
 .kanban-text-overlay {
     position: relative;
     z-index: 2;
