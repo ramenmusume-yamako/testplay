@@ -25,27 +25,6 @@ body {
     /* 以前と同じ赤色 */
     background-color: #800000;
 
-    /*
-       画像の3本の切り抜き部分から見える色
-       透明部分だけベージュが見えるようにする
-    */
-    background-image:
-        linear-gradient(to right,
-            transparent 25.3%,
-            #f7f3e9 25.3% 25.7%,
-            transparent 25.7%
-        ),
-        linear-gradient(to right,
-            transparent 49.8%,
-            #f7f3e9 49.8% 50.3%,
-            transparent 50.3%
-        ),
-        linear-gradient(to right,
-            transparent 74.9%,
-            #f7f3e9 74.9% 75.4%,
-            transparent 75.4%
-        );
-
     /* 黒い線と影を削除 */
     border-bottom: none;
     box-shadow: none;
@@ -63,14 +42,13 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
 
-    /* 看板全体に引き伸ばす */
     width: 100%;
     height: 100%;
 
-    /* coverによる切り抜きをやめる */
+    /* 画像を引き伸ばす */
     object-fit: fill;
 
-    /* 以前の色味に戻す */
+    /* 直った色味を維持 */
     opacity: 0.35;
     filter: none;
 
@@ -92,7 +70,7 @@ body {
     margin: 0;
     color: #f1c40f;              /* ラーメンゴールド */
     /* 文字の輪郭をくっきりさせて画像に負けないようにする */
-    text-shadow: 3px 3px 0px #2b2b2b, -2px -2px 0px #2b2b2b, 2px -2px 0px #2b2b2b, -2px 2px 0px #2b2b2b;
+    text-shadow: 3px 3px 0px #2b2b2b;
     font-weight: 900;
     letter-spacing: 0.1em;
 }
