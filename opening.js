@@ -58,7 +58,7 @@
                          alt="左の扉">
                 </div>
 
-                <img src="kanban.jpg"
+                <img src="kanban.png"
                      class="opening-sign"
                      alt="準備中の看板">
             </div>
