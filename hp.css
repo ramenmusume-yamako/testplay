@@ -9,20 +9,25 @@ body {
     font-family: "Hiragino Mincho ProN", serif;
 }
 /* ==========================================================================
-   3. メイン看板（ここがレイヤー重ね合わせの魔法です）
-   ========================================================================== */
-/* ==========================================================================
    3. メイン看板
    ========================================================================== */
 
 .shop-kanban {
     position: relative;
+    background-color: #800000;
+
     width: 100%;
     height: 380px;
+
     overflow: hidden;
-    background-color: #800000;
+
+    /* 黒い線と影は削除 */
     border-bottom: none;
     box-shadow: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* 背景画像 */
@@ -32,12 +37,13 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
 
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
+    min-width: 100%;
+    min-height: 100%;
 
-    opacity: 1;
-    filter: brightness(1.2) saturate(1.5) contrast(1.05);
+    object-fit: cover;
+
+    /* 以前の色味に戻す */
+    opacity: 0.35;
 
     z-index: 1;
     pointer-events: none;
@@ -391,15 +397,15 @@ body::before {
     
     /* --- メイン看板の調整（ここを書き換えます） --- */
     .shop-kanban {
-        height: auto;               /* ❌高さを固定せず、中身に合わせる */
-        aspect-ratio: 1200 / 380;   /* 💡PC時の看板の比率（横幅:高さ）をスマホでも強制的に維持する */
-        min-height: 160px;          /* 文字が潰れないための最低限の高さ */
+        height: auto;
+        aspect-ratio: 1200 / 380;
+        min-height: 160px;
     }
-    
+
     .kanban-bg-img {
-        width: 100%;
-        height: 100%;
-        object-fit: fill;
+        min-width: 100%;
+        min-height: 100%;
+        object-fit: cover;
     }
     
     .shop-title {
