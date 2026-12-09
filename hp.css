@@ -15,19 +15,11 @@ body {
 .shop-kanban {
     position: relative;
     background-color: #800000;
-
     width: 100%;
     height: 380px;
-
     overflow: hidden;
-
-    /* 黒い線と影は削除 */
     border-bottom: none;
     box-shadow: none;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 /* 背景画像 */
@@ -42,8 +34,8 @@ body {
 
     object-fit: cover;
 
-    /* 以前の色味に戻す */
-    opacity: 0.35;
+    opacity: 1;
+    filter: none;
 
     z-index: 1;
     pointer-events: none;
