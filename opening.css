@@ -31,15 +31,19 @@
     width: 50%;
     height: 100%;
     object-fit: fill;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
 }
 
-/* 右の扉：動かさない */
+/* 右の扉 */
 .opening-door-right {
-    right: 0;
+    left: 50%;
     z-index: 1;
 }
 
-/* 左の扉：右の扉より手前 */
+/* 左の扉 */
 .opening-door-left {
     left: 0;
     z-index: 2;
