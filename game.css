@@ -60,11 +60,11 @@ body {
 /* 中のキャラ画像の大きさ調整 */
 .btn-char-container {
     width: 100% !important;
-    height: 140px !important; 
+    height: 140px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    z-index: 100 !important; /* ドット絵が他の要素に隠れないよう前面に */
+    z-index: 1 !important;
 }
 
 #btnCharImg {
