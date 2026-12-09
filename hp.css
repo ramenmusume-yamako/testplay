@@ -49,7 +49,7 @@ body {
 
     /* ここが重要 */
     opacity: 1;
-    filter: none;
+    filter: saturate(1.3) contrast(1.1);
 
     z-index: 1;
     pointer-events: none;
