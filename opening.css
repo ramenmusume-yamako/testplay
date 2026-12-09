@@ -1,256 +1,63 @@
-
-/* =========================================================
-   ラーメン屋さんの入店オープニング演出
-========================================================= */
-
-/* 画面全体を覆う背景 */
+/* 画面全体 */
 #ramen-opening {
     position: fixed;
     inset: 0;
     z-index: 99999;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at center, #70503a 0%, #2b1c14 75%);
-
-    opacity: 1;
-    pointer-events: auto;
+    background: white;
 }
 
-/* お店の入口全体 */
+/* シーン */
 .opening-scene {
     position: relative;
     width: 100%;
     height: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    transform: scale(1);
 }
 
-/* =========================================================
-   のれん
-========================================================= */
-
-.opening-noren {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: none;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    height: 12vh;
-
-    background: #800000;
-    border-bottom: 8px solid #4a1710;
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
-
-    color: #fff5df;
-    font-family: "Hiragino Mincho ProN", serif;
-    font-size: clamp(22px, 5vw, 38px);
-    font-weight: bold;
-    letter-spacing: 0.2em;
-
-    z-index: 2;
-}
-
-/* のれんの縦の切れ目 */
-.opening-noren::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-
-    width: 3px;
-    height: 100%;
-
-    background: rgba(255, 255, 255, 0.2);
-}
-
-/* =========================================================
-   入口の枠
-========================================================= */
-
+/* 扉の表示領域 */
 .opening-door-frame {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
-    margin: 0;
     overflow: hidden;
-
-    background: #1b100b;
-
-    border: 12px solid #3b2115;
-    box-sizing: border-box;
-
-    perspective: 1200px;
+    background: white;
 }
 
-/* 扉の奥に見える店内 */
-.opening-inside {
-    position: absolute;
-    inset: 0;
-
-    background:
-        radial-gradient(ellipse at 50% 30%, #f8d58c 0%, #a65e28 45%, #382016 100%);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: #fff0c8;
-    font-family: "Hiragino Mincho ProN", serif;
-    font-size: clamp(20px, 5vw, 36px);
-    letter-spacing: 0.15em;
-}
-
-/* =========================================================
-   木製の左右の扉
-========================================================= */
-
+/* 扉の画像 */
 .opening-door {
     position: absolute;
     top: 0;
-
     width: 50%;
     height: 100%;
+    object-fit: fill;
+}
 
-    background:
-        repeating-linear-gradient(
-            90deg,
-            transparent 0px,
-            transparent 34px,
-            rgba(35, 15, 5, 0.35) 35px,
-            rgba(35, 15, 5, 0.35) 39px
-        ),
-        linear-gradient(
-            90deg,
-            #4b2818,
-            #895332 45%,
-            #57301c
-        );
+/* 右の扉：動かさない */
+.opening-door-right {
+    right: 0;
+    z-index: 1;
+}
 
-    border: 3px solid #29170e;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+/* 左の扉：右の扉より手前 */
+.opening-door-left {
+    left: 0;
+    z-index: 2;
+}
 
+/* 看板の画像 */
+.opening-sign {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    width: clamp(120px, 22vw, 190px);
+    height: clamp(150px, 28vh, 230px);
+    object-fit: fill;
+    transform: translateX(-50%);
     z-index: 3;
 }
 
-.opening-door-left {
-    left: 0;
-    border-right: 4px solid #28150c;
-}
-
-.opening-door-right {
-    right: 0;
-    border-left: 4px solid #28150c;
-}
-
-/* 扉の取っ手 */
-.opening-door::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-
-    width: 12px;
-    height: 48px;
-
-    background: #d3a64f;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-}
-
-.opening-door-left::after {
-    right: 15px;
-}
-
-.opening-door-right::after {
-    left: 15px;
-}
-
-/* =========================================================
-   A型の準備中看板
-========================================================= */
-
-.opening-sign {
-    position: absolute;
-    top: auto;
-    bottom: 7%;
-    left: 50%;
-
-    transform: translateX(-50%) rotate(0deg);
-    transform-origin: center bottom;
-
-    width: clamp(120px, 22vw, 190px);
-    height: clamp(150px, 28vh, 230px);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: #f7e6bd;
-    border: 7px solid #6b3d20;
-    border-bottom: 12px solid #4a2b19;
-
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
-
-    color: #800000;
-    font-family: "Hiragino Mincho ProN", serif;
-    font-size: clamp(22px, 4vw, 32px);
-    font-weight: bold;
-    text-align: center;
-    letter-spacing: 0.1em;
-
-    z-index: 5;
-
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 100%,
-        50% 82%,
-        0 100%
-    );
-}
-
-/* 看板の脚 */
-.opening-sign::before,
-.opening-sign::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-
-    width: 10px;
-    height: 35px;
-
-    background: #6b3d20;
-}
-
-.opening-sign::before {
-    left: 15%;
-}
-
-.opening-sign::after {
-    right: 15%;
-}
-
-/* =========================================================
-   アニメーション
-========================================================= */
-
-/* 札が揺れる */
+/* 看板の揺れと飛び出し */
 #ramen-opening.is-playing .opening-sign {
     animation:
         sign-sway 0.55s ease-in-out 2,
@@ -271,6 +78,7 @@
     }
 }
 
+/* 看板が飛んでいく */
 @keyframes sign-fly {
     to {
         transform: translate(220px, -350px) rotate(55deg);
@@ -278,41 +86,20 @@
     }
 }
 
-/* 左右の扉が開く */
+/* 左の扉だけ右へスライド */
 #ramen-opening.is-playing .opening-door-left {
-    animation: door-left-open 2s ease-in-out 1.85s forwards;
+    animation: door-left-slide 1.5s ease-in-out 1.9s forwards;
 }
 
-#ramen-opening.is-playing .opening-door-right {
-    animation: door-right-open 2s ease-in-out 1.85s forwards;
-}
-
-@keyframes door-left-open {
-    to {
-        transform: translateX(-100%);
-    }
-}
-
-@keyframes door-right-open {
+@keyframes door-left-slide {
     to {
         transform: translateX(100%);
     }
 }
 
-/* カメラが店内へ進む */
-#ramen-opening.is-playing .opening-scene {
-    animation: camera-forward 1.4s ease-in 3.9s forwards;
-}
-
-@keyframes camera-forward {
-    to {
-        transform: scale(1.35);
-    }
-}
-
-/* 最後に画面全体が消える */
+/* 最後に画面を消す */
 #ramen-opening.is-playing {
-    animation: opening-fade 0.8s ease 5.3s forwards;
+    animation: opening-fade 0.6s ease 3.5s forwards;
 }
 
 @keyframes opening-fade {
@@ -322,7 +109,7 @@
     }
 }
 
-/* 動きを減らす設定の人には演出を省略 */
+/* 動きを減らす設定 */
 @media (prefers-reduced-motion: reduce) {
     #ramen-opening,
     #ramen-opening * {

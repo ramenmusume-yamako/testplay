@@ -48,9 +48,7 @@
 
         opening.innerHTML = `
             <div class="opening-scene">
-
                 <div class="opening-door-frame">
-
                     <img src="doorR.png"
                          class="opening-door opening-door-right"
                          alt="右の扉">
@@ -58,13 +56,11 @@
                     <img src="doorL.png"
                          class="opening-door opening-door-left"
                          alt="左の扉">
-
                 </div>
 
                 <img src="kanban.jpg"
                      class="opening-sign"
                      alt="準備中の看板">
-
             </div>
         `;
 
