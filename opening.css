@@ -39,13 +39,15 @@
 
 /* 右の扉 */
 .opening-door-right {
-    left: 50%;
+    left: calc(50% - 5px);
+    width: calc(50% + 5px);
     z-index: 1;
 }
 
 /* 左の扉 */
 .opening-door-left {
     left: 0;
+    width: calc(50% + 5px);
     z-index: 2;
 }
 
