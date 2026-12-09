@@ -236,19 +236,6 @@
     background-image: url("newsShoku.png");
 }
 
-/* 食券の端に切り取り線風の装飾 */
-.menu-content ul li a::before {
-    content: "・・・・・・・・・・・・";
-    position: absolute;
-    top: 7px;
-    left: 0;
-    width: 100%;
-    color: #c5b69b;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-align: center;
-}
-
 /* =========================================================
    7. 食券の配置（重ならないジグザグ）
 ========================================================= */
@@ -314,9 +301,10 @@
     }
 
     .menu-content ul li a {
-        min-height: 100px;
-        padding: 25px 8px;
-        font-size: 21px;
+        height: 150px;
+        min-height: 0;
+        padding: 0;
+        font-size: 0;
     }
 
     /* ホーム */
@@ -355,11 +343,6 @@
 .menu-content ul li a.debug-link {
     color: #ff4757;
     font-weight: bold;
-}
-
-.menu-content ul li a.debug-link::before {
-    border-top: solid 2px #ff4757;
-    border-right: solid 2px #ff4757;
 }
 
 
