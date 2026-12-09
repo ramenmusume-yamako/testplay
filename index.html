@@ -12,6 +12,21 @@
     <link rel="stylesheet" href="opening.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+    <filter id="header-color-tone"
+            color-interpolation-filters="sRGB">
+        <feColorMatrix
+            type="matrix"
+            values="
+                0.35 0    0    0  0.32627
+                0    0.35 0    0  0
+                0    0    0.35 0  0
+                0    0    0    1  0
+            "
+        />
+    </filter>
+</svg>
+  
   <script src="opening.js"></script>
   <a id="debug-spana-btn" href="debug.html" aria-label="デバッグページへ">
     <img src="spana.png" alt="">
