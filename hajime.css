@@ -1,44 +1,69 @@
-/* ==========================================================================
-   1. 全体
-   ========================================================================== */
+
+/* =========================================================
+1. ページ全体・背景
+========================================================= */
 
 body {
+    position: relative;
+    isolation: isolate;
+
     margin: 0;
     padding: 0;
+    min-height: 100vh;
+
     background-color: #f7f3e9;
     font-family: "Hiragino Mincho ProN", serif;
-    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 50vw;
+    height: 50vw;
+    max-width: 900px;
+    max-height: 900px;
+
+    background-image: url("rogo.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: -1;
 }
 
 
-/* ==========================================================================
-   2. のれん風「キャラ選択に戻る」ボタン
-   ========================================================================== */
+/* =========================================================
+2. キャラ選択に戻るボタン
+========================================================= */
 
 .home-btn {
     position: fixed;
     top: 0;
     left: 40px;
-
-    background: #800000;
-    color: white !important;
-    text-decoration: none;
+    z-index: 100;
 
     padding: 20px 10px;
 
-    writing-mode: vertical-rl;
-
-    border-radius: 0 0 5px 5px;
-    font-weight: bold;
+    background: #800000;
+    color: white !important;
 
     border: 2px solid #2b2b2b;
     border-top: none;
+    border-radius: 0 0 5px 5px;
 
-    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
 
-    z-index: 100;
+    font-weight: bold;
+    text-decoration: none;
+    writing-mode: vertical-rl;
 
-    transition: all 0.2s;
+    transition: 0.2s;
 }
 
 .home-btn:hover {
@@ -46,65 +71,39 @@ body {
 }
 
 
-/* ==========================================================================
-   3. 背景文字
-   ========================================================================== */
-
-.deco-text {
-    position: fixed;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    font-size: 30vw;
-    font-weight: 900;
-
-    color: rgba(180, 0, 0, 0.03);
-
-    z-index: -1;
-
-    pointer-events: none;
-}
-
-
-/* ==========================================================================
-   4. メーナ＋プロフィールカード
-   ========================================================================== */
+/* =========================================================
+3. ページ全体のレイアウト
+========================================================= */
 
 .menu-container {
     display: flex;
+    flex-direction: column;
+    align-items: center;
 
     width: 90%;
     max-width: 1000px;
 
-    margin: 80px auto 40px auto;
-
-    align-items: center;
-
-    gap: 40px;
-
-    flex-wrap: wrap;
+    margin: 80px auto 40px;
+    gap: 30px;
 }
 
 
-/* ------------------------------
-   キャラクター画像
-   ------------------------------ */
+/* =========================================================
+4. キャラクター画像
+========================================================= */
 
 .menu-visual {
-    flex: 1;
-
-    min-width: 300px;
+    width: 100%;
+    min-width: 0;
 
     text-align: center;
 }
 
 .chara-img {
     max-width: 100%;
-    max-height: 70vh;
+    max-height: 75vh;
 
+    width: auto;
     object-fit: contain;
 
     filter: drop-shadow(
@@ -113,67 +112,74 @@ body {
 }
 
 
-/* ------------------------------
-   プロフィールカード
-   ------------------------------ */
+/* =========================================================
+5. プロフィール・店舗情報カード
+========================================================= */
 
-.menu-card {
-    flex: 1;
+.shop-info-zone {
+    width: 100%;
+    margin: 0 0 80px;
 
-    min-width: 300px;
+    box-sizing: border-box;
+}
 
-    background: #fff;
-
+.shop-info-card {
     padding: 40px;
 
-    border: 3px solid #2b2b2b;
-
-    box-shadow: 15px 15px 0px #d6b615;
-
-    position: relative;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 
     box-sizing: border-box;
 }
 
 
-/* ------------------------------
-   NO.1
-   ------------------------------ */
+/* =========================================================
+6. キャラクター紹介
+========================================================= */
+
+.character-introduction {
+    position: relative;
+
+    margin-bottom: 45px;
+    padding-bottom: 30px;
+
+    border-bottom: 2px dashed #ccc;
+}
+
+
+/* NO.0 */
 
 .sub-title {
     font-size: 0.9rem;
-
     color: #666;
-
     letter-spacing: 0.1em;
 }
 
 
-/* ------------------------------
-   キャラクター名
-   ------------------------------ */
+/* キャラクター名 */
 
 .chara-name {
-    font-size: 3rem;
-
-    margin: 5px 0 20px 0;
+    margin: 5px 0 20px;
+    padding-bottom: 5px;
 
     color: #800000;
+    font-size: 3rem;
 
     border-bottom: 2px solid #2b2b2b;
-
-    padding-bottom: 5px;
 }
 
 
-/* ------------------------------
-   プロフィール項目
-   ------------------------------ */
+/* プロフィール項目 */
+
+.menu-details {
+    margin-top: 20px;
+}
 
 .detail-item {
     display: flex;
-
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 30px;
 
     padding: 12px 0;
 
@@ -184,183 +190,124 @@ body {
 
 .detail-item label {
     font-weight: bold;
-
     color: #e67e22;
+
+    flex-shrink: 0;
 }
 
 
-/* ------------------------------
-   キャラクター説明
-   ------------------------------ */
+/* キャラクター説明 */
 
 .menu-description {
     margin-top: 25px;
 
     line-height: 1.8;
-
     font-size: 1rem;
 }
 
 
-/* ------------------------------
-   はんこ
-   ------------------------------ */
+/* はんこ */
 
 .hanko {
     position: absolute;
 
-    bottom: 20px;
-    right: 20px;
+    bottom: 30px;
+    right: 10px;
 
     border: 3px double #d32f2f;
-
     color: #d32f2f;
 
     font-size: 1.2rem;
-
     font-weight: bold;
 
     padding: 2px 6px;
 
     transform: rotate(-10deg);
-
     border-radius: 4px;
 
     opacity: 0.8;
 }
 
 
-/* ==========================================================================
-   5. 店舗情報
-   ========================================================================== */
-
-.shop-info-zone {
-    width: 90%;
-
-    max-width: 1000px;
-
-    margin: 70px auto 80px auto;
-
-    box-sizing: border-box;
-}
-
-
-/* ------------------------------
-   店舗情報全体の白いカード
-   ------------------------------ */
-
-.shop-info-card {
-    background: #ffffff;
-
-    border: 3px solid #2b2b2b;
-
-    box-shadow: 15px 15px 0px #d6b615;
-
-    padding: 40px;
-
-    box-sizing: border-box;
-
-    min-width: 300px;
-}
-
-
-/* ==========================================================================
-   6. 「店舗情報」タイトル
-   ========================================================================== */
+/* =========================================================
+7. 店舗情報タイトル
+========================================================= */
 
 .shop-info-title {
-    margin: 0 0 35px 0;
+    display: inline-block;
+
+    margin: 0 0 30px;
+    padding-bottom: 10px;
 
     color: #800000;
-
     font-size: 1.8rem;
 
     border-bottom: 2px solid #2b2b2b;
-
-    padding-bottom: 10px;
-
-    display: inline-block;
 }
 
 
-/* ==========================================================================
-   7. 店舗紹介
-   ========================================================================== */
+/* =========================================================
+8. 店舗紹介
+========================================================= */
 
 .shop-introduction {
     display: flex;
+    align-items: flex-start;
 
     gap: 45px;
-
-    align-items: flex-start;
 }
 
 
-/* ------------------------------
-   一番大きい店舗写真
-   ------------------------------ */
+/* 店舗写真 */
 
 .shop-main-photo {
     width: 300px;
-
     flex-shrink: 0;
 }
 
 .shop-main-photo img {
-    width: 100%;
+    display: block;
 
+    width: 100%;
     aspect-ratio: 1 / 1;
 
     object-fit: cover;
 
-    display: block;
-
     border: 2px solid #2b2b2b;
-
     box-sizing: border-box;
 }
 
 
-/* ------------------------------
-   店舗紹介文
-   ------------------------------ */
+/* 店舗紹介文 */
 
 .shop-introduction-text {
     flex: 1;
 }
 
 .shop-introduction-text h3 {
-    margin: 0 0 20px 0;
+    margin: 0 0 20px;
 
+    color: #800000;
     font-size: 1.5rem;
-
-    color: #2b2b2b;
 }
 
 .shop-introduction-text p {
-    line-height: 1.9;
-
     margin: 0;
+    line-height: 1.9;
 }
 
 
-/* ==========================================================================
-   8. 画像ボタン
-   ========================================================================== */
+/* =========================================================
+9. HP・Instagram画像ボタン
+========================================================= */
 
 .shop-image-buttons {
     display: flex;
-
     gap: 50px;
 
     margin-top: 30px;
     margin-left: 45px;
 }
-
-
-/* ------------------------------
-   ボタンそのもの
-   ------------------------------ */
 
 .image-button {
     display: block;
@@ -369,147 +316,92 @@ body {
     height: 70px;
 
     box-sizing: border-box;
-
     transition: 0.2s;
 }
 
-
-/* ------------------------------
-   ボタン画像
-   ------------------------------ */
-
 .image-button img {
+    display: block;
+
     width: 100%;
     height: 100%;
 
     object-fit: contain;
-
-    display: block;
 }
-
-
-/* ------------------------------
-   マウスを乗せたとき
-   ------------------------------ */
 
 .image-button:hover {
     transform: translateY(-3px);
 }
 
 
-/* ==========================================================================
-   9. 店舗写真3枚
-   ========================================================================== */
-
-/* ==========================================================================
-   9. 店舗写真3枚
-   ========================================================================== */
-
-.shop-photo-slider {
-    margin-top: 45px;
-}
-
-.shop-photo-track {
-    display: flex;
-    gap: 25px;
-}
-
-.shop-photo-slide {
-    flex: 1;
-    min-width: 0;
-}
-
-.shop-photo-slide img {
-    width: 100%;
-    aspect-ratio: 1.5 / 1;
-    object-fit: cover;
-    display: block;
-    border: 2px solid #2b2b2b;
-    box-sizing: border-box;
-}
-
-
-/* ==========================================================================
-   10. おすすめメニュー
-   ========================================================================== */
-
-/* 画像と吹き出しを横並びにする */
+/* =========================================================
+10. おすすめメニュー
+========================================================= */
 
 .recommend-area {
     display: flex;
-
     justify-content: center;
-
     align-items: center;
 
     gap: 25px;
-
     margin: 55px 0;
 }
 
 
-/* ------------------------------
-   吹き出し左側の画像
-   ------------------------------ */
+/* キャラクター画像 */
 
 .recommend-image {
     width: 250px;
-
     flex-shrink: 0;
 
     text-align: center;
 }
 
 .recommend-image img {
-    width: 100%;
-
-    height: auto;
-
     display: block;
+
+    width: 100%;
+    height: auto;
 
     object-fit: contain;
 }
 
 
-/* ==========================================================================
-   11. おすすめメニューの吹き出し
-   ========================================================================== */
+/* 吹き出し */
 
 .recommend-bubble {
     position: relative;
 
-    background: #ffffff;
-
-    border: 2px solid #2b2b2b;
-
-    border-radius: 50px;
-
     padding: 25px 55px;
+
+    background: #ffffff;
+    border: 2px solid #2b2b2b;
+    border-radius: 50px;
 
     text-align: center;
 
-    font-size: 1.2rem;
     font-family: ta-kotodama-r, sans-serif;
     font-style: normal;
     font-weight: 400;
+    font-size: 1.2rem;
 }
 
 .recommend-bubble strong {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 1.4rem;
     font-weight: bold;
 }
 
 
-/* ------------------------------
-   吹き出しのしっぽ
-   ------------------------------ */
+/* 吹き出しのしっぽ */
 
 .recommend-bubble::after {
     content: "";
 
     position: absolute;
-
     bottom: -18px;
-
     left: 45px;
 
     width: 30px;
@@ -524,71 +416,35 @@ body {
 }
 
 
-/* ------------------------------
-   吹き出し内の文字
-   ------------------------------ */
-
-.recommend-bubble span {
-    display: block;
-}
-
-.recommend-bubble strong {
-    display: block;
-
-    font-size: 1.4rem;
-
-    margin-top: 5px;
-}
-
-
-/* ==========================================================================
-   12. Google Map
-   ========================================================================== */
+/* =========================================================
+11. Googleマップ
+========================================================= */
 
 .map-area {
     margin-top: 50px;
 }
 
-
-/* ------------------------------
-   「アクセス」タイトル
-   ------------------------------ */
-
 .map-title {
-    font-size: 1.3rem;
+    margin-bottom: 15px;
 
     color: #800000;
-
-    margin-bottom: 15px;
+    font-size: 1.3rem;
 }
-
-
-/* ------------------------------
-   Google Mapの外枠
-   ------------------------------ */
 
 .map-iframe-wrapper {
     position: relative;
 
     width: 100%;
-
-    padding-top: 50%;
+    aspect-ratio: 2 / 1;
 
     border: 2px solid #2b2b2b;
-
     overflow: hidden;
 
     box-sizing: border-box;
 }
 
-
-/* ------------------------------
-   Google Map本体
-   ------------------------------ */
-
 .map-iframe-wrapper iframe {
     position: absolute;
-
     top: 0;
     left: 0;
 
@@ -599,136 +455,94 @@ body {
 }
 
 
-/* ==========================================================================
-   13. スマホ・タブレット
-   ========================================================================== */
+/* =========================================================
+12. スマホ・タブレット
+========================================================= */
 
 @media (max-width: 768px) {
 
-   .map-iframe-wrapper {
-        width: 280px !important;
-        height: 320px !important;
-        padding-top: 0 !important;
-        margin-left: -15px !important;
-    }
-
-
-    .shop-info-card {
-    margin-left: -8px;
-}
-
-    /* ------------------------------
-       のれんボタン
-       ------------------------------ */
+    /* 戻るボタン */
 
     .home-btn {
         left: 20px;
 
         padding: 15px 8px;
-
         font-size: 0.9rem;
     }
 
 
-    /* ------------------------------
-       メインコンテナ
-       ------------------------------ */
+    /* ページ全体 */
 
     .menu-container {
         width: 100%;
 
-        box-sizing: border-box;
+        padding: 0 16px;
 
-        padding: 0 16px 0 8px;
-
-        margin-top: 110px;
-
+        margin-top: 90px;
         gap: 20px;
+
+        box-sizing: border-box;
     }
 
 
-    /* ------------------------------
-       キャラクター
-       ------------------------------ */
-
-    .menu-visual {
-        min-width: 100%;
-    }
+    /* キャラクター */
 
     .chara-img {
-        max-height: 50vh;
+        max-height: 60vh;
     }
 
 
-    /* ------------------------------
-       プロフィールカード
-       ------------------------------ */
+    /* プロフィール・店舗情報 */
 
-    .menu-card {
-        min-width: 100%;
+    .shop-info-zone {
+        padding: 0;
+        margin-bottom: 60px;
+    }
 
+    .shop-info-card {
         padding: 30px 20px;
-
-        box-shadow: 8px 8px 0px #d6b615;
     }
 
 
-    /* ------------------------------
-       キャラクター名
-       ------------------------------ */
+    /* キャラクター名 */
 
     .chara-name {
         font-size: 2.2rem;
     }
 
 
-    /* ==========================================================================
-       店舗情報
-       ========================================================================== */
+    /* プロフィール */
 
-    .shop-info-zone {
-        width: 100%;
-
-        padding: 0 16px 0 8px;
-
-        margin: 50px auto 60px auto;
+    .detail-item {
+        gap: 20px;
+        font-size: 1rem;
     }
 
 
-    /* ------------------------------
-       店舗情報カード
-       ------------------------------ */
+    /* はんこ */
 
-    .shop-info-card {
-        padding: 30px 20px;
-
-        box-shadow: 8px 8px 0px #d6b615;
+    .hanko {
+        bottom: 30px;
+        right: 5px;
     }
 
 
-    /* ------------------------------
-       店舗紹介
-       ------------------------------ */
+    /* 店舗紹介 */
 
     .shop-introduction {
         flex-direction: column;
-
         gap: 25px;
     }
 
 
-    /* ------------------------------
-       メイン写真
-       ------------------------------ */
+    /* 店舗写真 */
 
     .shop-main-photo {
         width: 100%;
     }
 
 
-    /* ------------------------------
-       画像ボタン
-       ------------------------------ */
+    /* HP・Instagram */
 
     .shop-image-buttons {
         justify-content: flex-start;
@@ -736,60 +550,18 @@ body {
     }
 
 
-    /* ------------------------------
-   店舗写真スライダー
-   ------------------------------ */
-
-.shop-photo-slider {
-    width: 100%;
-    overflow: hidden;
-    margin-top: 30px;
-}
-
-.shop-photo-track {
-    display: flex;
-    gap: 0;
-    transition: transform 0.5s ease;
-}
-
-.shop-photo-slide {
-    flex: 0 0 100%;
-    min-width: 100%;
-}
-
-.shop-photo-slide img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-}
-
-
-    /* ==========================================================================
-       おすすめメニュー
-       ========================================================================== */
+    /* おすすめメニュー */
 
     .recommend-area {
         gap: 10px;
     }
 
-
-    /* ------------------------------
-       おすすめ画像
-       ------------------------------ */
-
     .recommend-image {
         width: 90px;
     }
 
-
-    /* ------------------------------
-       おすすめ吹き出し
-       ------------------------------ */
-
     .recommend-bubble {
         padding: 20px 25px;
-
         font-size: 1rem;
     }
 
@@ -798,13 +570,14 @@ body {
     }
 
 
-    /* ------------------------------
-       Google Map
-       ------------------------------ */
+    /* Googleマップ */
 
     .map-area {
         margin-top: 40px;
     }
 
+    .map-iframe-wrapper {
+        aspect-ratio: 1 / 1.1;
+    }
 
 }
