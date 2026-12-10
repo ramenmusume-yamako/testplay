@@ -310,8 +310,7 @@ body::before {
 ========================================================= */
 
 .shop-photo-slider {
-    width: 80%;
-    margin: 45px auto 0;
+    margin-top: 45px;
 }
 
 .shop-photo-track {
@@ -540,5 +539,14 @@ body::before {
 
     .map-iframe-wrapper {
         aspect-ratio: 1 / 1.1;
+    }
+}
+
+/* PCで画面幅を狭めて1枚表示になった場合 */
+@media (max-width: 768px) and (hover: hover) and (pointer: fine) {
+    .shop-photo-slider {
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
