@@ -310,7 +310,8 @@ body::before {
 ========================================================= */
 
 .shop-photo-slider {
-    margin-top: 45px;
+    width: 80%;
+    margin: 45px auto 0;
 }
 
 .shop-photo-track {
