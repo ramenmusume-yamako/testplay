@@ -571,4 +571,14 @@ body::before {
     .recommend-image {
         width: 150px;
     }
+        /* 店舗の説明文 */
+    .shop-introduction-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* HP・Xのアイコン */
+    .shop-image-buttons {
+        justify-content: center;
+    }
 }
