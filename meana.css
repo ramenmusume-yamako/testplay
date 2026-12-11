@@ -443,7 +443,7 @@ body::before {
 11. スマホ・タブレット
 ========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
 
     .home-btn {
         left: 20px;
@@ -544,7 +544,7 @@ body::before {
 
 
 /* PCで画面幅を狭めて1枚表示になった場合 */
-@media (max-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
 
     /* 店舗写真スライダー */
     .shop-photo-slider {
