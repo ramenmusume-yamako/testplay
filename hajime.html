@@ -31,7 +31,7 @@
         <div class="menu-visual">
             <img
                 src="hajime.png"
-                alt="ハジメ　立ち絵"
+                alt="ハジメ 立ち絵"
                 class="chara-img"
             >
         </div>
@@ -45,29 +45,54 @@
 
             <div class="shop-info-card">
 
+                <!-- Introduction -->
+                <h2 class="shop-info-title">
+                    Introduction
+                </h2>
+
+
                 <!-- =====================================
                 4. キャラクター紹介
                 ====================================== -->
 
                 <div class="character-introduction">
 
-                    <div class="menu-header">
+                    <span class="sub-title">―― NO.0 ――</span>
 
-                        <h1 class="chara-name">
-                            ハジメ
-                        </h1>
-                    </div>
+                    <h1 class="chara-name">
+                        ハジメ
+                    </h1>
 
                     <!-- プロフィール -->
                     <div class="menu-details">
+
+                        <div class="detail-item">
+                            <label>【好】</label>
+                            <span>醤油　ちぢれ麺</span>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>【質】</label>
+                            <span>ツンデレリーダー</span>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>【店】</label>
+                            <span>山形工業高校</span>
+                        </div>
+
+                    </div>
 
                     <!-- キャラクター説明 -->
                     <div class="menu-description">
                         <p>
                             ラーメン娘を愛する少女。<br>
-                            ラーメン娘の話となると途端に饒舌になる。<br>
+                            ラーメン娘の話となると途端に饒舌になる。
                         </p>
                     </div>
+
+                    <!-- はんこ -->
+                    <div class="hanko">極</div>
 
                 </div>
 
@@ -76,12 +101,8 @@
                 5. 店舗情報
                 ====================================== -->
 
-                <h2 class="shop-info-title">
-                    店舗情報
-                </h2>
-
                 <h3 class="shop-section-title">
-                    山形工業高校
+                    店舗情報
                 </h3>
 
                 <div class="shop-introduction">
@@ -90,17 +111,20 @@
                     <div class="shop-main-photo">
                         <img
                             src="hajime_TOP.png"
-                            alt="店舗写真"
+                            alt="山形工業高校"
                         >
                     </div>
 
                     <!-- 店舗紹介文 -->
                     <div class="shop-introduction-text">
 
-                        <h3>店舗紹介</h3>
+                        <h3 class="shop-name">
+                            山形工業高校
+                        </h3>
 
-                        <p>ラーメン娘を運営している生徒の高校</p>
-                        <p>山形工業高校</p>
+                        <p>
+                            ラーメン娘を運営している生徒の高校です。
+                        </p>
 
                         <!-- HP・Instagramの画像ボタン -->
                         <div class="shop-image-buttons">
@@ -108,6 +132,8 @@
                             <a
                                 href="https://www.yamako.ed.jp/"
                                 class="image-button"
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
                                 <img src="home.png" alt="HP">
                             </a>
@@ -115,8 +141,10 @@
                             <a
                                 href="https://www.instagram.com/0605yamako/"
                                 class="image-button"
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
-                                <img src="Instagram.png" alt="insta">
+                                <img src="Instagram.png" alt="Instagram">
                             </a>
 
                         </div>
@@ -136,14 +164,16 @@
                     <div class="recommend-image">
                         <img
                             src="hajimer.png"
-                            alt="キャラクター"
+                            alt="ハジメ"
                         >
                     </div>
 
                     <!-- 吹き出し -->
                     <div class="recommend-bubble">
                         <p>ラーメン娘を運営している科は</p>
-                        <p><strong>情報技術科</strong></p>
+                        <p>
+                            <strong>情報技術科</strong>
+                        </p>
                         <p>です。</p>
                     </div>
 
@@ -188,13 +218,16 @@
     ====================================================== -->
 
     <script type="module">
+
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
         import {
             getFirestore,
             doc,
             setDoc,
             increment
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
 
         const firebaseConfig = {
             apiKey: "AIzaSyD5HT-oNq3hFOLSpBqG19Vw7ZmmaEHPzSY",
@@ -205,17 +238,21 @@
             appId: "1:211447953783:web:3d3ee33f78e0d830f48972"
         };
 
+
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+
         // セッションごとに1回だけPVをカウント
         (async function trackPV() {
+
             if (!sessionStorage.getItem("visited_session")) {
 
                 const today = new Date().toISOString().split("T")[0];
                 const pvRef = doc(db, "pv", today);
 
                 try {
+
                     await setDoc(
                         pvRef,
                         { count: increment(1) },
@@ -225,10 +262,15 @@
                     sessionStorage.setItem("visited_session", "true");
 
                 } catch (e) {
+
                     console.error("PVカウントエラー:", e);
+
                 }
+
             }
+
         })();
+
     </script>
 
 </body>
