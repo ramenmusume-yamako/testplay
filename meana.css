@@ -548,14 +548,14 @@ body::before {
 
     /* 店舗写真スライダー */
     .shop-photo-slider {
-        width: 60%;
+        width: 70%;
         margin-left: auto;
         margin-right: auto;
     }
 
     /* 店舗のメイン写真 */
     .shop-main-photo {
-        width: 60%;
+        width: 67%;
         margin-left: auto;
         margin-right: auto;
     }

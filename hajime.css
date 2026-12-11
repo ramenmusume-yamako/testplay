@@ -459,7 +459,7 @@ body::before {
 12. スマホ・タブレット
 ========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
 
     /* 戻るボタン */
 
@@ -580,4 +580,44 @@ body::before {
         aspect-ratio: 1 / 1.1;
     }
 
+}
+
+/* PCで画面幅を狭めて1枚表示になった場合 */
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
+
+    /* 店舗写真スライダー */
+    .shop-photo-slider {
+        width: 70%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 店舗のメイン写真 */
+    .shop-main-photo {
+        width: 67%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Googleマップ */
+    .map-area {
+        width: 75%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* おすすめメニュー横のミニキャラ */
+    .recommend-image {
+        width: 150px;
+    }
+        /* 店舗の説明文 */
+    .shop-introduction-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* HP・Xのアイコン */
+    .shop-image-buttons {
+        justify-content: center;
+    }
 }
