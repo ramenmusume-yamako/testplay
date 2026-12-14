@@ -16,6 +16,7 @@ window.CHAR_DATA = [
     {
         id: "meana",
         name: "メーナ",
+        shopName: "ケンチャンラーメン",
 
         pageImg: "meana up.png",
         pageLink: "meana.html",
@@ -27,6 +28,7 @@ window.CHAR_DATA = [
         {
         id: "tatsuko",
         name: "たつ子",
+        shopName: "麺辰",
 
         pageImg: "tatsuko up.png",
         pageLink: "tatsuko.html",

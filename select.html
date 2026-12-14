@@ -123,6 +123,12 @@
         .confirm-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #f7c11e; }
         .confirm-btn:active { transform: scale(0.98); }
 
+        .char-card.locked {
+            cursor: pointer;
+            background: #f7f7f7;
+            opacity: 0.7;
+        }
+
         /* ==========================================================================
            📱 スマホ縦画面（Portrait）用の正常なレスポンシブ設定
            ========================================================================== */
@@ -190,75 +196,137 @@
             tempSelectedChar = "hajime";
         }
 
+        
         function renderGrid() {
             const container = document.getElementById("gridContainer");
-            container.innerHTML = ""; 
+            const title = document.getElementById("selectTitle");
 
-            // 💡 現在画面が「スマホの縦向き」かどうかを判定
-            const isPortrait = window.matchMedia("(max-width: 768px) and (orientation: portrait)").matches;
-            
-            // 列数を決定（縦向きなら2列、横向き・PCなら5列）
+            container.innerHTML = "";
+            title.textContent = "キャラクターを選択してください";
+
+            // スマホ縦向きか判定
+            const isPortrait = window.matchMedia(
+                "(max-width: 768px) and (orientation: portrait)"
+            ).matches;
+
             const colsCount = isPortrait ? 2 : 5;
 
             for (let i = 0; i < 10; i++) {
-                // 💡 列数(colsCount)を元に行と列を動的に計算する
+
                 const row = Math.floor(i / colsCount) + 1;
                 const col = (i % colsCount) + 1;
 
-                // 💡 10マス目（最後）に「選択完了ボタン」を入れる計算
-                // 横5列なら(row=2, col=5)、縦2列なら(row=5, col=2)になる
+                // 最後のマスに選択完了ボタン
                 if (i === 9) {
-                    const btnContainer = document.createElement('div');
+                    const btnContainer = document.createElement("div");
+
                     btnContainer.className = "confirm-btn-container";
                     btnContainer.style.gridColumn = col;
                     btnContainer.style.gridRow = row;
-                    btnContainer.innerHTML = `<button class="confirm-btn" onclick="saveSelection()">選択完了</button>`;
+
+                    btnContainer.innerHTML =
+                        `<button class="confirm-btn" onclick="saveSelection()">選択完了</button>`;
+
                     container.appendChild(btnContainer);
                     continue;
                 }
 
-                const card = document.createElement('div');
+                const card = document.createElement("div");
+
                 card.style.gridColumn = col;
                 card.style.gridRow = row;
 
                 if (i < CHAR_KEYS.length) {
+
                     const id = CHAR_KEYS[i];
                     const char = CHAR_DATA.find(c => c.id === id);
                     const isUnlocked = unlocked.includes(id);
 
-                    card.className = `char-card ${isUnlocked ? 'unlocked' : 'locked'} ${tempSelectedChar === id ? 'selected' : ''}`;
+                    card.className =
+                        `char-card ${isUnlocked ? "unlocked" : "locked"} ${tempSelectedChar === id ? "selected" : ""}`;
+
                     card.dataset.id = id;
 
                     if (isUnlocked) {
+
+                        // 解放済みキャラクター
                         card.innerHTML = `
                             <img src="${char.imgL}" alt="${char.name}">
                             <div class="char-name">${char.name}</div>
                         `;
-                        card.addEventListener('click', () => { selectCharacter(id); });
+
+                        card.addEventListener("click", () => {
+                            selectCharacter(id);
+                        });
+
                     } else {
+
+                        // 未解放キャラクター
                         card.innerHTML = `
                             <img src="question.png" alt="未解放">
                             <div class="char-name">????</div>
                         `;
+
+                        card.addEventListener("click", () => {
+                            showLockedMessage(char);
+                        });
+
                     }
+
                 } else {
-                    card.className = `char-card locked`;
+
+                    // キャラクターデータがない空き枠
+                    card.className = "char-card locked";
+
                     card.innerHTML = `
                         <img src="question.png" alt="未解放">
                         <div class="char-name">????</div>
                     `;
+
                 }
 
                 container.appendChild(card);
             }
         }
 
+
+        // 未解放キャラクターをクリックしたとき
+        function showLockedMessage(char) {
+
+            const title = document.getElementById("selectTitle");
+
+            if (char.shopName) {
+                title.textContent = `${char.shopName}に行ってみよう！`;
+            } else {
+                title.textContent = "お店の情報はまだ登録されていません。";
+            }
+
+        }
+
+
+        // 解放済みキャラクターを選択したとき
         function selectCharacter(id) {
+
             if (!unlocked.includes(id)) return;
+
             tempSelectedChar = id;
-            document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
-            const selectedCard = document.querySelector(`.char-card[data-id="${id}"]`);
-            if (selectedCard) selectedCard.classList.add('selected');
+
+            document.querySelectorAll(".char-card").forEach(card => {
+                card.classList.remove("selected");
+            });
+
+            const selectedCard = document.querySelector(
+                `.char-card[data-id="${id}"]`
+            );
+
+            if (selectedCard) {
+                selectedCard.classList.add("selected");
+            }
+
+            // 通常のタイトルに戻す
+            document.getElementById("selectTitle").textContent =
+                "キャラクターを選択してください";
+
         }
 
         // PC専用：矢印キー
