@@ -28,7 +28,7 @@ window.CHAR_DATA = [
         id: "tatsuko",
         name: "たつ子",
 
-        pageImg: "tatsuko.png",
+        pageImg: "tatsuko up.png",
         pageLink: "tatsuko.html",
 
         imgL: "tatsukol.png",
