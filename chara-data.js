@@ -1,4 +1,3 @@
-
 window.CHAR_DATA = [
 
     {
@@ -23,6 +22,17 @@ window.CHAR_DATA = [
 
         imgL: "meanal.png",
         imgR: "meanar.png"
+    },
+
+        {
+        id: "tatsuko",
+        name: "たつ子",
+
+        pageImg: "tatsuko.png",
+        pageLink: "tatsuko.html",
+
+        imgL: "tatsukol.png",
+        imgR: "tatsukor.png"
     }
 
 ];
