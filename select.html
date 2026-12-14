@@ -283,6 +283,12 @@
                         <div class="char-name">????</div>
                     `;
 
+                    // まだ実装されていない枠をクリックしたとき
+                    card.addEventListener("click", () => {
+                        document.getElementById("selectTitle").textContent =
+                            "まだ実装されていないよ！";
+                    });
+
                 }
 
                 container.appendChild(card);
